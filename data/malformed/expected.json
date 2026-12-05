@@ -1,0 +1,79 @@
+{
+  "accepted_lines": [
+    2,
+    3,
+    15,
+    16,
+    17,
+    18
+  ],
+  "file": "invoices_malformed.csv",
+  "rows": {
+    "10": {
+      "case": "unknown_currency",
+      "expected_codes": [
+        "ENUM_VIOLATION"
+      ]
+    },
+    "11": {
+      "case": "negative_amount",
+      "expected_codes": [
+        "OUT_OF_RANGE"
+      ]
+    },
+    "12": {
+      "case": "bad_invoice_id",
+      "expected_codes": [
+        "INVALID_FORMAT"
+      ]
+    },
+    "13": {
+      "case": "encoding_corruption",
+      "expected_codes": [
+        "ENCODING_ERROR"
+      ]
+    },
+    "14": {
+      "case": "truncated_row",
+      "expected_codes": [
+        "MALFORMED_ROW"
+      ]
+    },
+    "4": {
+      "case": "missing_vendor",
+      "expected_codes": [
+        "MISSING_FIELD"
+      ]
+    },
+    "5": {
+      "case": "wrong_type_total",
+      "expected_codes": [
+        "WRONG_TYPE"
+      ]
+    },
+    "6": {
+      "case": "impossible_date",
+      "expected_codes": [
+        "INVALID_FORMAT"
+      ]
+    },
+    "7": {
+      "case": "duplicate_id",
+      "expected_codes": [
+        "DUPLICATE_ID"
+      ]
+    },
+    "8": {
+      "case": "total_mismatch",
+      "expected_codes": [
+        "BUSINESS_RULE_TOTAL_MISMATCH"
+      ]
+    },
+    "9": {
+      "case": "due_before_invoice",
+      "expected_codes": [
+        "BUSINESS_RULE_DATE_ORDER"
+      ]
+    }
+  }
+}

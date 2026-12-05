@@ -1,0 +1,50 @@
+{
+  "version": 1,
+  "description": "Plausibility thresholds for the rule-based quality rubric (ADR 0001 D8, ADR 0003). Every threshold is an assumption about what a careful reviewer would accept, not a fact about invoices. Tune per deployment; each change should be a reviewed diff. Loaded and validated by extracteval.evaluators.rubric_config.",
+  "thresholds": {
+    "payment_terms_typical_min_days": {
+      "value": 15,
+      "rationale": "Shortest payment term treated as normal (R1). Terms from 0 up to this value score 1: legal (for example due on receipt) but unusual."
+    },
+    "payment_terms_typical_max_days": {
+      "value": 60,
+      "rationale": "Longest payment term treated as normal (R1). Matches the 15-60 day range in docs/spec/quality-rubric.md and the synthetic generator's 15/30/45/60 terms."
+    },
+    "payment_terms_possible_max_days": {
+      "value": 180,
+      "rationale": "Longest term still treated as possible (R1 score 1: net-90 and net-120 exist). Beyond this a due date is treated as absurd (score 0); an extracted date 400 days out is almost always a misread year or a hallucination."
+    },
+    "tax_rates_typical": {
+      "value": [0.0, 0.05, 0.14, 0.20],
+      "rationale": "Documented set of normal tax rates as fractions of subtotal (R1): 0%, 5%, 14%, 20%, the rates the synthetic generator uses. EUR rates vary by country, so this set is deliberately small and is the threshold most likely to need tuning on real data."
+    },
+    "tax_rate_possible_max": {
+      "value": 0.30,
+      "rationale": "A rate outside the typical set but at or below this fraction scores 1 (unusual but possible, for example 25-27% VAT in some countries). A higher rate scores 0."
+    },
+    "tax_rate_amount_tolerance": {
+      "value": 0.01,
+      "rationale": "Rounding slack in currency units when testing whether tax_amount equals subtotal times a typical rate; amounts are rounded to 2 decimals, so one cent is the most rounding can explain."
+    },
+    "subtotal_typical_max": {
+      "value": 1000000,
+      "rationale": "Subtotals above this (and a zero subtotal) score 1 in R1: possible, but a reviewer would look twice. The contract itself already caps amounts at 10,000,000."
+    },
+    "total_tolerance": {
+      "value": 0.01,
+      "rationale": "Largest difference between total and subtotal + tax_amount scored as consistent (R3 score 2). Same 0.01 as ingestion (checks.TOTAL_TOLERANCE) because money is float in this version."
+    },
+    "total_minor_tolerance": {
+      "value": 0.10,
+      "rationale": "Differences above total_tolerance and up to this value score 1 (small inconsistency, plausibly rounding across line items); larger differences score 0 (totals contradict each other)."
+    },
+    "invoice_year_min": {
+      "value": 2000,
+      "rationale": "Earliest calendar year accepted for invoice_date or due_date (R1). A date outside the year window scores 0: likely a misread or invented year."
+    },
+    "invoice_year_max": {
+      "value": 2100,
+      "rationale": "Latest calendar year accepted for invoice_date or due_date (R1). Deliberately not tied to today's date so results stay reproducible."
+    }
+  }
+}

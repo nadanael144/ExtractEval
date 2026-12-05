@@ -1,0 +1,714 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "EvaluationResults",
+  "description": "results.json: everything the report and the Milestone 5 viewer need, in arrays of objects (the in-repo validator has no map or null support). Optional parts are omitted, never null. Layers are reported separately; there is deliberately no combined score field.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "records_total",
+    "layer_results",
+    "field_results",
+    "rubric_distribution",
+    "failure_classes",
+    "tag_counts",
+    "disagreements",
+    "worst_examples",
+    "records"
+  ],
+  "properties": {
+    "schema_version": {
+      "type": "integer",
+      "enum": [
+        1
+      ]
+    },
+    "run": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "provider",
+        "model",
+        "simulated"
+      ],
+      "properties": {
+        "provider": {
+          "type": "string"
+        },
+        "model": {
+          "type": "string"
+        },
+        "prompt_version": {
+          "type": "string"
+        },
+        "simulated": {
+          "type": "boolean"
+        }
+      },
+      "description": "Provenance from run_manifest.json; omitted when no manifest was supplied."
+    },
+    "rubric_config": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "file",
+        "version"
+      ],
+      "properties": {
+        "file": {
+          "type": "string"
+        },
+        "version": {
+          "type": "integer"
+        }
+      }
+    },
+    "records_total": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "layer_results": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "layer",
+          "records",
+          "pass",
+          "partial",
+          "fail",
+          "not_evaluated"
+        ],
+        "properties": {
+          "layer": {
+            "type": "string",
+            "enum": [
+              "schema",
+              "grounding",
+              "field_match",
+              "quality_rubric"
+            ]
+          },
+          "records": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "pass": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "partial": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "fail": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "not_evaluated": {
+            "type": "integer",
+            "minimum": 0
+          }
+        }
+      },
+      "description": "Per record: fail = any finding scored 0, partial = lowest score 1, pass = all 2, not_evaluated = layer produced no finding."
+    },
+    "field_results": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "layer",
+          "field",
+          "score_2",
+          "score_1",
+          "score_0",
+          "not_evaluated"
+        ],
+        "properties": {
+          "layer": {
+            "type": "string",
+            "enum": [
+              "grounding",
+              "field_match"
+            ]
+          },
+          "field": {
+            "type": "string"
+          },
+          "score_2": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "score_1": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "score_0": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "not_evaluated": {
+            "type": "integer",
+            "minimum": 0
+          }
+        }
+      }
+    },
+    "rubric_distribution": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "criterion",
+          "score_2",
+          "score_1",
+          "score_0",
+          "not_evaluated"
+        ],
+        "properties": {
+          "criterion": {
+            "type": "string",
+            "pattern": "^R[0-9]_[A-Z_]+$"
+          },
+          "score_2": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "score_1": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "score_0": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "not_evaluated": {
+            "type": "integer",
+            "minimum": 0
+          }
+        }
+      }
+    },
+    "failure_classes": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "failure_class",
+          "records",
+          "findings",
+          "layers",
+          "example"
+        ],
+        "properties": {
+          "failure_class": {
+            "type": "string",
+            "enum": [
+              "AMBIGUITY_MISHANDLED",
+              "FORMAT_ERROR",
+              "HALLUCINATED_VALUE",
+              "IMPLAUSIBLE_VALUE",
+              "INCONSISTENT_RECORD",
+              "MISSING_FIELD",
+              "PARTIAL_EXTRACTION",
+              "WRONG_TYPE",
+              "UNCLASSIFIED"
+            ]
+          },
+          "records": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "findings": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "layers": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "layer",
+                "findings"
+              ],
+              "properties": {
+                "layer": {
+                  "type": "string",
+                  "enum": [
+                    "schema",
+                    "grounding",
+                    "field_match",
+                    "quality_rubric"
+                  ]
+                },
+                "findings": {
+                  "type": "integer",
+                  "minimum": 0
+                }
+              }
+            }
+          },
+          "example": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "record_id",
+              "layer",
+              "criterion",
+              "score",
+              "evidence"
+            ],
+            "properties": {
+              "record_id": {
+                "type": "string"
+              },
+              "layer": {
+                "type": "string",
+                "enum": [
+                  "schema",
+                  "grounding",
+                  "field_match",
+                  "quality_rubric"
+                ]
+              },
+              "criterion": {
+                "type": "string"
+              },
+              "score": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 1
+              },
+              "field": {
+                "type": "string"
+              },
+              "evidence": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      },
+      "description": "Ranked most-affected first (ADR 0001 D7). UNCLASSIFIED = a finding below 2 with no tag."
+    },
+    "tag_counts": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "tag",
+          "failure_class",
+          "records",
+          "findings"
+        ],
+        "properties": {
+          "tag": {
+            "type": "string",
+            "pattern": "^[A-Z_]+$"
+          },
+          "failure_class": {
+            "type": "string",
+            "enum": [
+              "AMBIGUITY_MISHANDLED",
+              "FORMAT_ERROR",
+              "HALLUCINATED_VALUE",
+              "IMPLAUSIBLE_VALUE",
+              "INCONSISTENT_RECORD",
+              "MISSING_FIELD",
+              "PARTIAL_EXTRACTION",
+              "WRONG_TYPE",
+              "UNCLASSIFIED"
+            ]
+          },
+          "records": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "findings": {
+            "type": "integer",
+            "minimum": 0
+          }
+        }
+      }
+    },
+    "disagreements": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "record_id",
+          "kind",
+          "criterion",
+          "rule_score",
+          "rule_evidence"
+        ],
+        "properties": {
+          "record_id": {
+            "type": "string"
+          },
+          "kind": {
+            "type": "string",
+            "enum": [
+              "RUBRIC_FAILS_DETERMINISTIC_PASSES",
+              "LABEL_DIFFERS_FROM_RULE"
+            ]
+          },
+          "criterion": {
+            "type": "string"
+          },
+          "rule_score": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 2
+          },
+          "rule_evidence": {
+            "type": "string"
+          },
+          "labeler": {
+            "type": "string"
+          },
+          "label_score": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 2
+          },
+          "label_evidence": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "agreement": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "labelers",
+        "pairs"
+      ],
+      "properties": {
+        "labelers": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "name",
+              "evaluator",
+              "labels"
+            ],
+            "properties": {
+              "name": {
+                "type": "string"
+              },
+              "evaluator": {
+                "type": "string",
+                "enum": [
+                  "human",
+                  "llm"
+                ]
+              },
+              "labels": {
+                "type": "integer",
+                "minimum": 0
+              }
+            }
+          }
+        },
+        "pairs": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "a",
+              "b",
+              "items",
+              "only_a",
+              "only_b",
+              "exact_agreement",
+              "per_criterion",
+              "notes"
+            ],
+            "properties": {
+              "a": {
+                "type": "string"
+              },
+              "b": {
+                "type": "string"
+              },
+              "items": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "only_a": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "only_b": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "exact_agreement": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1
+              },
+              "kappa": {
+                "type": "number",
+                "minimum": -1,
+                "maximum": 1
+              },
+              "weighted_kappa": {
+                "type": "number",
+                "minimum": -1,
+                "maximum": 1
+              },
+              "per_criterion": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "criterion",
+                    "items",
+                    "agreed"
+                  ],
+                  "properties": {
+                    "criterion": {
+                      "type": "string"
+                    },
+                    "items": {
+                      "type": "integer",
+                      "minimum": 0
+                    },
+                    "agreed": {
+                      "type": "integer",
+                      "minimum": 0
+                    }
+                  }
+                }
+              },
+              "notes": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "worst_examples": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "record_id",
+          "failing_layers",
+          "findings_score_0",
+          "findings_score_1"
+        ],
+        "properties": {
+          "record_id": {
+            "type": "string"
+          },
+          "failing_layers": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "schema",
+                "grounding",
+                "field_match",
+                "quality_rubric"
+              ]
+            }
+          },
+          "findings_score_0": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "findings_score_1": {
+            "type": "integer",
+            "minimum": 0
+          }
+        }
+      },
+      "description": "Reading order (most score-0 findings first, then most failing layers), not a score."
+    },
+    "records": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "record_id",
+          "format_quirks",
+          "layer_verdicts",
+          "findings",
+          "skipped"
+        ],
+        "properties": {
+          "record_id": {
+            "type": "string"
+          },
+          "source_text": {
+            "type": "string"
+          },
+          "extracted": {
+            "type": "object"
+          },
+          "gold": {
+            "type": "object"
+          },
+          "response_error": {
+            "type": "string"
+          },
+          "parse_error": {
+            "type": "string"
+          },
+          "format_quirks": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "layer_verdicts": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "layer",
+                "verdict"
+              ],
+              "properties": {
+                "layer": {
+                  "type": "string",
+                  "enum": [
+                    "schema",
+                    "grounding",
+                    "field_match",
+                    "quality_rubric"
+                  ]
+                },
+                "verdict": {
+                  "type": "string",
+                  "enum": [
+                    "pass",
+                    "partial",
+                    "fail",
+                    "not_evaluated"
+                  ]
+                }
+              }
+            }
+          },
+          "findings": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "record_id",
+                "layer",
+                "criterion",
+                "score",
+                "evaluator",
+                "evidence",
+                "tags"
+              ],
+              "properties": {
+                "record_id": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "layer": {
+                  "type": "string",
+                  "enum": [
+                    "schema",
+                    "grounding",
+                    "field_match",
+                    "quality_rubric"
+                  ]
+                },
+                "criterion": {
+                  "type": "string",
+                  "pattern": "^[A-Z0-9_]+$"
+                },
+                "score": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 2
+                },
+                "evaluator": {
+                  "type": "string",
+                  "enum": [
+                    "rule",
+                    "human",
+                    "llm"
+                  ]
+                },
+                "evidence": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "field": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "tags": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "pattern": "^[A-Z_]+$"
+                  }
+                }
+              },
+              "description": "Inline copy of finding.schema.json (the validator has no $ref); a test keeps the two identical."
+            }
+          },
+          "skipped": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "layer",
+                "scope",
+                "reason"
+              ],
+              "properties": {
+                "layer": {
+                  "type": "string",
+                  "enum": [
+                    "schema",
+                    "grounding",
+                    "field_match",
+                    "quality_rubric"
+                  ]
+                },
+                "scope": {
+                  "type": "string"
+                },
+                "reason": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

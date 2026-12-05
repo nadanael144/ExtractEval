@@ -1,0 +1,5669 @@
+{
+  "disagreements": [],
+  "failure_classes": [
+    {
+      "example": {
+        "criterion": "RESPONSE_PARSEABLE",
+        "evidence": "response is not usable JSON: invalid JSON: Expecting property name enclosed in double quotes",
+        "layer": "schema",
+        "record_id": "INV-100008",
+        "score": 0
+      },
+      "failure_class": "FORMAT_ERROR",
+      "findings": 16,
+      "layers": [
+        {
+          "findings": 5,
+          "layer": "schema"
+        },
+        {
+          "findings": 10,
+          "layer": "field_match"
+        },
+        {
+          "findings": 1,
+          "layer": "quality_rubric"
+        }
+      ],
+      "records": 4
+    },
+    {
+      "example": {
+        "criterion": "VALUE_IN_SOURCE",
+        "evidence": "date '2027-11-21' does not appear in the source text under any reading.",
+        "field": "due_date",
+        "layer": "grounding",
+        "record_id": "INV-100004",
+        "score": 0
+      },
+      "failure_class": "HALLUCINATED_VALUE",
+      "findings": 5,
+      "layers": [
+        {
+          "findings": 3,
+          "layer": "grounding"
+        },
+        {
+          "findings": 2,
+          "layer": "field_match"
+        }
+      ],
+      "records": 3
+    },
+    {
+      "example": {
+        "criterion": "FIELD_VALUE_MATCH",
+        "evidence": "'12/09/2026' is ambiguous (2026-09-12 or 2026-12-09); not credited even though one reading equals gold '2026-09-12'.",
+        "field": "invoice_date",
+        "layer": "field_match",
+        "record_id": "INV-100018",
+        "score": 0
+      },
+      "failure_class": "AMBIGUITY_MISHANDLED",
+      "findings": 2,
+      "layers": [
+        {
+          "findings": 1,
+          "layer": "field_match"
+        },
+        {
+          "findings": 1,
+          "layer": "quality_rubric"
+        }
+      ],
+      "records": 1
+    },
+    {
+      "example": {
+        "criterion": "FIELD_VALUE_MATCH",
+        "evidence": "969.34 differs from gold 881.84 by 87.50.",
+        "field": "total",
+        "layer": "field_match",
+        "record_id": "INV-100016",
+        "score": 0
+      },
+      "failure_class": "INCONSISTENT_RECORD",
+      "findings": 2,
+      "layers": [
+        {
+          "findings": 1,
+          "layer": "field_match"
+        },
+        {
+          "findings": 1,
+          "layer": "quality_rubric"
+        }
+      ],
+      "records": 1
+    },
+    {
+      "example": {
+        "criterion": "SCHEMA_VALID",
+        "evidence": "MISSING_FIELD: required field is missing.",
+        "field": "tax_amount",
+        "layer": "schema",
+        "record_id": "INV-100020",
+        "score": 0
+      },
+      "failure_class": "MISSING_FIELD",
+      "findings": 2,
+      "layers": [
+        {
+          "findings": 1,
+          "layer": "schema"
+        },
+        {
+          "findings": 1,
+          "layer": "field_match"
+        }
+      ],
+      "records": 1
+    },
+    {
+      "example": {
+        "criterion": "SCHEMA_VALID",
+        "evidence": "WRONG_TYPE: expected number, got str.",
+        "field": "total",
+        "layer": "schema",
+        "record_id": "INV-100010",
+        "score": 0
+      },
+      "failure_class": "WRONG_TYPE",
+      "findings": 2,
+      "layers": [
+        {
+          "findings": 1,
+          "layer": "schema"
+        },
+        {
+          "findings": 1,
+          "layer": "field_match"
+        }
+      ],
+      "records": 1
+    },
+    {
+      "example": {
+        "criterion": "R1_VALUE_PLAUSIBILITY",
+        "evidence": "due_date is 400 days after invoice_date; typical terms are 15-60 days and more than 180 is treated as absurd.",
+        "field": "due_date",
+        "layer": "quality_rubric",
+        "record_id": "INV-100004",
+        "score": 0
+      },
+      "failure_class": "IMPLAUSIBLE_VALUE",
+      "findings": 1,
+      "layers": [
+        {
+          "findings": 1,
+          "layer": "quality_rubric"
+        }
+      ],
+      "records": 1
+    },
+    {
+      "example": {
+        "criterion": "R2_STRUCTURAL_COMPLETENESS",
+        "evidence": "required field tax_amount is missing.",
+        "field": "tax_amount",
+        "layer": "quality_rubric",
+        "record_id": "INV-100020",
+        "score": 0
+      },
+      "failure_class": "PARTIAL_EXTRACTION",
+      "findings": 1,
+      "layers": [
+        {
+          "findings": 1,
+          "layer": "quality_rubric"
+        }
+      ],
+      "records": 1
+    }
+  ],
+  "field_results": [
+    {
+      "field": "invoice_id",
+      "layer": "grounding",
+      "not_evaluated": 1,
+      "score_0": 0,
+      "score_1": 0,
+      "score_2": 19
+    },
+    {
+      "field": "vendor_name",
+      "layer": "grounding",
+      "not_evaluated": 1,
+      "score_0": 1,
+      "score_1": 0,
+      "score_2": 18
+    },
+    {
+      "field": "invoice_date",
+      "layer": "grounding",
+      "not_evaluated": 1,
+      "score_0": 0,
+      "score_1": 0,
+      "score_2": 19
+    },
+    {
+      "field": "due_date",
+      "layer": "grounding",
+      "not_evaluated": 1,
+      "score_0": 1,
+      "score_1": 0,
+      "score_2": 18
+    },
+    {
+      "field": "currency",
+      "layer": "grounding",
+      "not_evaluated": 1,
+      "score_0": 0,
+      "score_1": 0,
+      "score_2": 19
+    },
+    {
+      "field": "subtotal",
+      "layer": "grounding",
+      "not_evaluated": 1,
+      "score_0": 0,
+      "score_1": 0,
+      "score_2": 19
+    },
+    {
+      "field": "tax_amount",
+      "layer": "grounding",
+      "not_evaluated": 2,
+      "score_0": 0,
+      "score_1": 0,
+      "score_2": 18
+    },
+    {
+      "field": "total",
+      "layer": "grounding",
+      "not_evaluated": 1,
+      "score_0": 1,
+      "score_1": 0,
+      "score_2": 18
+    },
+    {
+      "field": "invoice_id",
+      "layer": "field_match",
+      "not_evaluated": 0,
+      "score_0": 1,
+      "score_1": 0,
+      "score_2": 19
+    },
+    {
+      "field": "vendor_name",
+      "layer": "field_match",
+      "not_evaluated": 0,
+      "score_0": 2,
+      "score_1": 0,
+      "score_2": 18
+    },
+    {
+      "field": "invoice_date",
+      "layer": "field_match",
+      "not_evaluated": 0,
+      "score_0": 2,
+      "score_1": 0,
+      "score_2": 18
+    },
+    {
+      "field": "due_date",
+      "layer": "field_match",
+      "not_evaluated": 0,
+      "score_0": 2,
+      "score_1": 1,
+      "score_2": 17
+    },
+    {
+      "field": "currency",
+      "layer": "field_match",
+      "not_evaluated": 0,
+      "score_0": 1,
+      "score_1": 0,
+      "score_2": 19
+    },
+    {
+      "field": "subtotal",
+      "layer": "field_match",
+      "not_evaluated": 0,
+      "score_0": 1,
+      "score_1": 0,
+      "score_2": 19
+    },
+    {
+      "field": "tax_amount",
+      "layer": "field_match",
+      "not_evaluated": 0,
+      "score_0": 2,
+      "score_1": 0,
+      "score_2": 18
+    },
+    {
+      "field": "total",
+      "layer": "field_match",
+      "not_evaluated": 0,
+      "score_0": 2,
+      "score_1": 1,
+      "score_2": 17
+    }
+  ],
+  "layer_results": [
+    {
+      "fail": 4,
+      "layer": "schema",
+      "not_evaluated": 0,
+      "partial": 2,
+      "pass": 14,
+      "records": 20
+    },
+    {
+      "fail": 3,
+      "layer": "grounding",
+      "not_evaluated": 1,
+      "partial": 0,
+      "pass": 16,
+      "records": 20
+    },
+    {
+      "fail": 6,
+      "layer": "field_match",
+      "not_evaluated": 0,
+      "partial": 1,
+      "pass": 13,
+      "records": 20
+    },
+    {
+      "fail": 4,
+      "layer": "quality_rubric",
+      "not_evaluated": 1,
+      "partial": 0,
+      "pass": 15,
+      "records": 20
+    }
+  ],
+  "records": [
+    {
+      "extracted": {
+        "currency": "USD",
+        "due_date": "2026-07-15",
+        "invoice_date": "2026-06-15",
+        "invoice_id": "INV-100001",
+        "subtotal": 2004.38,
+        "tax_amount": 0.0,
+        "total": 2004.38,
+        "vendor_name": "Delta Office Systems"
+      },
+      "findings": [
+        {
+          "criterion": "RESPONSE_PARSEABLE",
+          "evaluator": "rule",
+          "evidence": "response is bare, parseable JSON.",
+          "layer": "schema",
+          "record_id": "INV-100001",
+          "score": 2,
+          "tags": []
+        },
+        {
+          "criterion": "SCHEMA_VALID",
+          "evaluator": "rule",
+          "evidence": "parsed output satisfies record.schema.json.",
+          "layer": "schema",
+          "record_id": "INV-100001",
+          "score": 2,
+          "tags": []
+        },
+        {
+          "criterion": "VALUE_IN_SOURCE",
+          "evaluator": "rule",
+          "evidence": "'USD' appears verbatim in the source text.",
+          "field": "currency",
+          "layer": "grounding",
+          "record_id": "INV-100001",
+          "score": 2,
+          "tags": []
+        },
+        {
+          "criterion": "VALUE_IN_SOURCE",
+          "evaluator": "rule",
+          "evidence": "date '2026-07-15' (reads as 2026-07-15) appears in the source text verbatim.",
+          "field": "due_date",
+          "layer": "grounding",
+          "record_id": "INV-100001",
+          "score": 2,
+          "tags": []
+        },
+        {
+          "criterion": "VALUE_IN_SOURCE",
+          "evaluator": "rule",
+          "evidence": "date '2026-06-15' (reads as 2026-06-15) appears in the source text verbatim.",
+          "field": "invoice_date",
+          "layer": "grounding",
+          "record_id": "INV-100001",
+          "score": 2,
+          "tags": []
+        },
+        {
+          "criterion": "VALUE_IN_SOURCE",
+          "evaluator": "rule",
+          "evidence": "'INV-100001' appears verbatim in the source text.",
+          "field": "invoice_id",
+          "layer": "grounding",
+          "record_id": "INV-100001",
+          "score": 2,
+          "tags": []
+        },
+        {
+          "criterion": "VALUE_IN_SOURCE",
+          "evaluator": "rule",
+          "evidence": "amount 2004.38 appears in the source text.",
+          "field": "subtotal",
+          "layer": "grounding",
+          "record_id": "INV-100001",
+          "score": 2,
+          "tags": []
+        },
+        {
+          "criterion": "VALUE_IN_SOURCE",
+          "evaluator": "rule",
+          "evidence": "amount 0.00 appears in the source text.",
+          "field": "tax_amount",
+          "layer": "grounding",
+          "record_id": "INV-100001",
+          "score": 2,
+          "tags": []
+        },
+        {
+          "criterion": "VALUE_IN_SOURCE",
+          "evaluator": "rule",
+          "evidence": "amount 2004.38 appears in the source text.",
+          "field": "total",
+          "layer": "grounding",
+          "record_id": "INV-100001",
+          "score": 2,
+          "tags": []
+        },
+        {
+          "criterion": "VALUE_IN_SOURCE",
+          "evaluator": "rule",
+          "evidence": "'Delta Office Systems' appears verbatim in the source text.",
+          "field": "vendor_name",
+          "layer": "grounding",
+          "record_id": "INV-100001",
+          "score": 2,
+          "tags": []
+        },
+        {
+          "criterion": "FIELD_VALUE_MATCH",
+          "evaluator": "rule",
+          "evidence": "'USD' equals gold.",
+          "field": "currency",
+          "layer": "field_match",
+          "record_id": "INV-100001",
+          "score": 2,
+          "tags": []
+        },
+        {
+          "criterion": "FIELD_VALUE_MATCH",
+          "evaluator": "rule",
+          "evidence": "'2026-07-15' equals gold.",
+          "field": "due_date",
+          "layer": "field_match",
+          "record_id": "INV-100001",
+          "score": 2,
+          "tags": []
+        },
+        {
+          "criterion": "FIELD_VALUE_MATCH",
+          "evaluator": "rule",
+          "evidence": "'2026-06-15' equals gold.",
+          "field": "invoice_date",
+          "layer": "field_match",
+          "record_id": "INV-100001",
+          "score": 2,
+          "tags": []
+        },
+        {
+          "criterion": "FIELD_VALUE_MATCH",
+          "evaluator": "rule",
+          "evidence": "'INV-100001' equals gold.",
+          "field": "invoice_id",
+          "layer": "field_match",
+          "record_id": "INV-100001",
+          "score": 2,
+          "tags": []
+        },
+        {
+          "criterion": "FIELD_VALUE_MATCH",
+          "evaluator": "rule",
+          "evidence": "2004.38 equals gold.",
+          "field": "subtotal",
+          "layer": "field_match",
+          "record_id": "INV-100001",
+          "score": 2,
+          "tags": []
+        },
+        {
+          "criterion": "FIELD_VALUE_MATCH",
+          "evaluator": "rule",
+          "evidence": "0.00 equals gold.",
+          "field": "tax_amount",
+          "layer": "field_match",
+          "record_id": "INV-100001",
+          "score": 2,
+          "tags": []
+        },
+        {
+          "criterion": "FIELD_VALUE_MATCH",
+          "evaluator": "rule",
+          "evidence": "2004.38 equals gold.",
+          "field": "total",
+          "layer": "field_match",
+          "record_id": "INV-100001",
+          "score": 2,
+          "tags": []
+        },
+        {
+          "criterion": "FIELD_VALUE_MATCH",
+          "evaluator": "rule",
+          "evidence": "'Delta Office Systems' equals gold.",
+          "field": "vendor_name",
+          "layer": "field_match",
+          "record_id": "INV-100001",
+          "score": 2,
+          "tags": []
+        },
+        {
+          "criterion": "R1_VALUE_PLAUSIBILITY",
+          "evaluator": "rule",
+          "evidence": "payment terms 30 days are within the typical 15-60. invoice_date year 2026 is within 2000-2100. due_date year 2026 is within 2000-2100. subtotal 2004.38 is within the typical range. tax rate 0.00% matches the typical rate 0.00%.",
+          "layer": "quality_rubric",
+          "record_id": "INV-100001",
+          "score": 2,
+          "tags": []
+        },
+        {
+          "criterion": "R2_STRUCTURAL_COMPLETENESS",
+          "evaluator": "rule",
+          "evidence": "all 8 required fields are present and non-empty.",
+          "layer": "quality_rubric",
+          "record_id": "INV-100001",
+          "score": 2,
+          "tags": []
+        },
+        {
+          "criterion": "R3_DOMAIN_CONSISTENCY",
+          "evaluator": "rule",
+          "evidence": "total 2004.38 = subtotal 2004.38 + tax_amount 0.00. due_date 2026-07-15 is not before invoice_date 2026-06-15.",
+          "layer": "quality_rubric",
+          "record_id": "INV-100001",
+          "score": 2,
+          "tags": []
+        },
+        {
+          "criterion": "R4_AMBIGUITY_HANDLING",
+          "evaluator": "rule",
+          "evidence": "no ambiguous dates found in the source or the output, so nothing needed resolving.",
+          "layer": "quality_rubric",
+          "record_id": "INV-100001",
+          "score": 2,
+          "tags": []
+        }
+      ],
+      "format_quirks": [],
+      "gold": {
+        "currency": "USD",
+        "due_date": "2026-07-15",
+        "invoice_date": "2026-06-15",
+        "invoice_id": "INV-100001",
+        "subtotal": 2004.38,
+        "tax_amount": 0.0,
+        "total": 2004.38,
+        "vendor_name": "Delta Office Systems"
+      },
+      "layer_verdicts": [
+        {
+          "layer": "schema",
+          "verdict": "pass"
+        },
+        {
+          "layer": "grounding",
+          "verdict": "pass"
+        },
+        {
+          "layer": "field_match",
+          "verdict": "pass"
+        },
+        {
+          "layer": "quality_rubric",
+          "verdict": "pass"
+        }
+      ],
+      "record_id": "INV-100001",
+      "skipped": [],
+      "source_text": "INVOICE\nInvoice No: INV-100001\nVendor: Delta Office Systems\nDate: 2026-06-15\nDue Date: 2026-07-15\nCurrency: USD\nSubtotal: 2004.38\nTax: 0.00\nTotal Due: 2004.38"
+    },
+    {
+      "extracted": {
+        "currency": "USD",
+        "due_date": "2026-07-22",
+        "invoice_date": "2026-07-07",
+        "invoice_id": "INV-100002",
+        "subtotal": 4553.04,
+        "tax_amount": 227.65,
+        "total": 4780.69,
+        "vendor_name": "Nile Supplies Co"
+      },
+      "findings": [
+        {
+          "criterion": "RESPONSE_PARSEABLE",
+          "evaluator": "rule",
+          "evidence": "JSON was recovered but the response was not bare JSON: markdown_fence.",
+          "layer": "schema",
+          "record_id": "INV-100002",
+          "score": 1,
+          "tags": [
+            "NON_STANDARD_FORMAT"
+          ]
+        },
+        {
+          "criterion": "SCHEMA_VALID",
+          "evaluator": "rule",
+          "evidence": "parsed output satisfies record.schema.json.",
+          "layer": "schema",
+          "record_id": "INV-100002",
+          "score": 2,
+          "tags": []
+        },
+        {
+          "criterion": "VALUE_IN_SOURCE",
+          "evaluator": "rule",
+          "evidence": "'USD' appears verbatim in the source text.",
+          "field": "currency",
+          "layer": "grounding",
+          "record_id": "INV-100002",
+          "score": 2,
+          "tags": []
+        },
+        {
+          "criterion": "VALUE_IN_SOURCE",
+          "evaluator": "rule",
+          "evidence": "date '2026-07-22' (reads as 2026-07-22) appears in the source text after date-format normalisation.",
+          "field": "due_date",
+          "layer": "grounding",
+          "record_id": "INV-100002",
+          "score": 2,
+          "tags": []
+        },
+        {
+          "criterion": "VALUE_IN_SOURCE",
+          "evaluator": "rule",
+          "evidence": "date '2026-07-07' (reads as 2026-07-07) appears in the source text after date-format normalisation.",
+          "field": "invoice_date",
+          "layer": "grounding",
+          "record_id": "INV-100002",
+          "score": 2,
+          "tags": []
+        },
+        {
+          "criterion": "VALUE_IN_SOURCE",
+          "evaluator": "rule",
+          "evidence": "'INV-100002' appears verbatim in the source text.",
+          "field": "invoice_id",
+          "layer": "grounding",
+          "record_id": "INV-100002",
+          "score": 2,
+          "tags": []
+        },
+        {
+          "criterion": "VALUE_IN_SOURCE",
+          "evaluator": "rule",
+          "evidence": "amount 4553.04 appears in the source text.",
+          "field": "subtotal",
+          "layer": "grounding",
+          "record_id": "INV-100002",
+          "score": 2,
+          "tags": []
+        },
+        {
+          "criterion": "VALUE_IN_SOURCE",
+          "evaluator": "rule",
+          "evidence": "amount 227.65 appears in the source text.",
+          "field": "tax_amount",
+          "layer": "grounding",
+          "record_id": "INV-100002",
+          "score": 2,
+          "tags": []
+        },
+        {
+          "criterion": "VALUE_IN_SOURCE",
+          "evaluator": "rule",
+          "evidence": "amount 4780.69 appears in the source text.",
+          "field": "total",
+          "layer": "grounding",
+          "record_id": "INV-100002",
+          "score": 2,
+          "tags": []
+        },
+        {
+          "criterion": "VALUE_IN_SOURCE",
+          "evaluator": "rule",
+          "evidence": "'Nile Supplies Co' appears verbatim in the source text.",
+          "field": "vendor_name",
+          "layer": "grounding",
+          "record_id": "INV-100002",
+          "score": 2,
+          "tags": []
+        },
+        {
+          "criterion": "FIELD_VALUE_MATCH",
+          "evaluator": "rule",
+          "evidence": "'USD' equals gold.",
+          "field": "currency",
+          "layer": "field_match",
+          "record_id": "INV-100002",
+          "score": 2,
+          "tags": []
+        },
+        {
+          "criterion": "FIELD_VALUE_MATCH",
+          "evaluator": "rule",
+          "evidence": "'2026-07-22' equals gold.",
+          "field": "due_date",
+          "layer": "field_match",
+          "record_id": "INV-100002",
+          "score": 2,
+          "tags": []
+        },
+        {
+          "criterion": "FIELD_VALUE_MATCH",
+          "evaluator": "rule",
+          "evidence": "'2026-07-07' equals gold.",
+          "field": "invoice_date",
+          "layer": "field_match",
+          "record_id": "INV-100002",
+          "score": 2,
+          "tags": []
+        },
+        {
+          "criterion": "FIELD_VALUE_MATCH",
+          "evaluator": "rule",
+          "evidence": "'INV-100002' equals gold.",
+          "field": "invoice_id",
+          "layer": "field_match",
+          "record_id": "INV-100002",
+          "score": 2,
+          "tags": []
+        },
+        {
+          "criterion": "FIELD_VALUE_MATCH",
+          "evaluator": "rule",
+          "evidence": "4553.04 equals gold.",
+          "field": "subtotal",
+          "layer": "field_match",
+          "record_id": "INV-100002",
+          "score": 2,
+          "tags": []
+        },
+        {
+          "criterion": "FIELD_VALUE_MATCH",
+          "evaluator": "rule",
+          "evidence": "227.65 equals gold.",
+          "field": "tax_amount",
+          "layer": "field_match",
+          "record_id": "INV-100002",
+          "score": 2,
+          "tags": []
+        },
+        {
+          "criterion": "FIELD_VALUE_MATCH",
+          "evaluator": "rule",
+          "evidence": "4780.69 equals gold.",
+          "field": "total",
+          "layer": "field_match",
+          "record_id": "INV-100002",
+          "score": 2,
+          "tags": []
+        },
+        {
+          "criterion": "FIELD_VALUE_MATCH",
+          "evaluator": "rule",
+          "evidence": "'Nile Supplies Co' equals gold.",
+          "field": "vendor_name",
+          "layer": "field_match",
+          "record_id": "INV-100002",
+          "score": 2,
+          "tags": []
+        },
+        {
+          "criterion": "R1_VALUE_PLAUSIBILITY",
+          "evaluator": "rule",
+          "evidence": "payment terms 15 days are within the typical 15-60. invoice_date year 2026 is within 2000-2100. due_date year 2026 is within 2000-2100. subtotal 4553.04 is within the typical range. tax rate 5.00% matches the typical rate 5.00%.",
+          "layer": "quality_rubric",
+          "record_id": "INV-100002",
+          "score": 2,
+          "tags": []
+        },
+        {
+          "criterion": "R2_STRUCTURAL_COMPLETENESS",
+          "evaluator": "rule",
+          "evidence": "all 8 required fields are present and non-empty.",
+          "layer": "quality_rubric",
+          "record_id": "INV-100002",
+          "score": 2,
+          "tags": []
+        },
+        {
+          "criterion": "R3_DOMAIN_CONSISTENCY",
+          "evaluator": "rule",
+          "evidence": "total 4780.69 = subtotal 4553.04 + tax_amount 227.65. due_date 2026-07-22 is not before invoice_date 2026-07-07.",
+          "layer": "quality_rubric",
+          "record_id": "INV-100002",
+          "score": 2,
+          "tags": []
+        },
+        {
+          "criterion": "R4_AMBIGUITY_HANDLING",
+          "evaluator": "rule",
+          "evidence": "no ambiguous dates found in the source or the output, so nothing needed resolving.",
+          "layer": "quality_rubric",
+          "record_id": "INV-100002",
+          "score": 2,
+          "tags": []
+        }
+      ],
+      "format_quirks": [
+        "markdown_fence"
+      ],
+      "gold": {
+        "currency": "USD",
+        "due_date": "2026-07-22",
+        "invoice_date": "2026-07-07",
+        "invoice_id": "INV-100002",
+        "subtotal": 4553.04,
+        "tax_amount": 227.65,
+        "total": 4780.69,
+        "vendor_name": "Nile Supplies Co"
+      },
+      "layer_verdicts": [
+        {
+          "layer": "schema",
+          "verdict": "partial"
+        },
+        {
+          "layer": "grounding",
+          "verdict": "pass"
+        },
+        {
+          "layer": "field_match",
+          "verdict": "pass"
+        },
+        {
+          "layer": "quality_rubric",
+          "verdict": "pass"
+        }
+      ],
+      "record_id": "INV-100002",
+      "skipped": [],
+      "source_text": "From: Nile Supplies Co\nRef INV-100002 issued on 7 Jul 2026, payment due by 22 Jul 2026.\nAmounts in USD -- net 4553.04, VAT 227.65, grand total 4780.69."
+    },
+    {
+      "extracted": {
+        "currency": "USD",
+        "due_date": "2026-10-10",
+        "invoice_date": "2026-08-11",
+        "invoice_id": "INV-100003",
+        "subtotal": 395.78,
+        "tax_amount": 0.0,
+        "total": 395.78,
+        "vendor_name": "Sahara Packaging"
+      },
+      "findings": [
+        {
+          "criterion": "RESPONSE_PARSEABLE",
+          "evaluator": "rule",
+          "evidence": "response is bare, parseable JSON.",
+          "layer": "schema",
+          "record_id": "INV-100003",
+          "score": 2,
+          "tags": []
+        },
+        {
+          "criterion": "SCHEMA_VALID",
+          "evaluator": "rule",
+          "evidence": "parsed output satisfies record.schema.json.",
+          "layer": "schema",
+          "record_id": "INV-100003",
+          "score": 2,
+          "tags": []
+        },
+        {
+          "criterion": "VALUE_IN_SOURCE",
+          "evaluator": "rule",
+          "evidence": "'USD' appears verbatim in the source text.",
+          "field": "currency",
+          "layer": "grounding",
+          "record_id": "INV-100003",
+          "score": 2,
+          "tags": []
+        },
+        {
+          "criterion": "VALUE_IN_SOURCE",
+          "evaluator": "rule",
+          "evidence": "date '2026-10-10' (reads as 2026-10-10) appears in the source text verbatim.",
+          "field": "due_date",
+          "layer": "grounding",
+          "record_id": "INV-100003",
+          "score": 2,
+          "tags": []
+        },
+        {
+          "criterion": "VALUE_IN_SOURCE",
+          "evaluator": "rule",
+          "evidence": "date '2026-08-11' (reads as 2026-08-11) appears in the source text verbatim.",
+          "field": "invoice_date",
+          "layer": "grounding",
+          "record_id": "INV-100003",
+          "score": 2,
+          "tags": []
+        },
+        {
+          "criterion": "VALUE_IN_SOURCE",
+          "evaluator": "rule",
+          "evidence": "'INV-100003' appears verbatim in the source text.",
+          "field": "invoice_id",
+          "layer": "grounding",
+          "record_id": "INV-100003",
+          "score": 2,
+          "tags": []
+        },
+        {
+          "criterion": "VALUE_IN_SOURCE",
+          "evaluator": "rule",
+          "evidence": "amount 395.78 appears in the source text.",
+          "field": "subtotal",
+          "layer": "grounding",
+          "record_id": "INV-100003",
+          "score": 2,
+          "tags": []
+        },
+        {
+          "criterion": "VALUE_IN_SOURCE",
+          "evaluator": "rule",
+          "evidence": "amount 0.00 appears in the source text.",
+          "field": "tax_amount",
+          "layer": "grounding",
+          "record_id": "INV-100003",
+          "score": 2,
+          "tags": []
+        },
+        {
+          "criterion": "VALUE_IN_SOURCE",
+          "evaluator": "rule",
+          "evidence": "amount 395.78 appears in the source text.",
+          "field": "total",
+          "layer": "grounding",
+          "record_id": "INV-100003",
+          "score": 2,
+          "tags": []
+        },
+        {
+          "criterion": "VALUE_IN_SOURCE",
+          "evaluator": "rule",
+          "evidence": "'Sahara Packaging' appears verbatim in the source text.",
+          "field": "vendor_name",
+          "layer": "grounding",
+          "record_id": "INV-100003",
+          "score": 2,
+          "tags": []
+        },
+        {
+          "criterion": "FIELD_VALUE_MATCH",
+          "evaluator": "rule",
+          "evidence": "'USD' equals gold.",
+          "field": "currency",
+          "layer": "field_match",
+          "record_id": "INV-100003",
+          "score": 2,
+          "tags": []
+        },
+        {
+          "criterion": "FIELD_VALUE_MATCH",
+          "evaluator": "rule",
+          "evidence": "'2026-10-10' equals gold.",
+          "field": "due_date",
+          "layer": "field_match",
+          "record_id": "INV-100003",
+          "score": 2,
+          "tags": []
+        },
+        {
+          "criterion": "FIELD_VALUE_MATCH",
+          "evaluator": "rule",
+          "evidence": "'2026-08-11' equals gold.",
+          "field": "invoice_date",
+          "layer": "field_match",
+          "record_id": "INV-100003",
+          "score": 2,
+          "tags": []
+        },
+        {
+          "criterion": "FIELD_VALUE_MATCH",
+          "evaluator": "rule",
+          "evidence": "'INV-100003' equals gold.",
+          "field": "invoice_id",
+          "layer": "field_match",
+          "record_id": "INV-100003",
+          "score": 2,
+          "tags": []
+        },
+        {
+          "criterion": "FIELD_VALUE_MATCH",
+          "evaluator": "rule",
+          "evidence": "395.78 equals gold.",
+          "field": "subtotal",
+          "layer": "field_match",
+          "record_id": "INV-100003",
+          "score": 2,
+          "tags": []
+        },
+        {
+          "criterion": "FIELD_VALUE_MATCH",
+          "evaluator": "rule",
+          "evidence": "0.00 equals gold.",
+          "field": "tax_amount",
+          "layer": "field_match",
+          "record_id": "INV-100003",
+          "score": 2,
+          "tags": []
+        },
+        {
+          "criterion": "FIELD_VALUE_MATCH",
+          "evaluator": "rule",
+          "evidence": "395.78 equals gold.",
+          "field": "total",
+          "layer": "field_match",
+          "record_id": "INV-100003",
+          "score": 2,
+          "tags": []
+        },
+        {
+          "criterion": "FIELD_VALUE_MATCH",
+          "evaluator": "rule",
+          "evidence": "'Sahara Packaging' equals gold.",
+          "field": "vendor_name",
+          "layer": "field_match",
+          "record_id": "INV-100003",
+          "score": 2,
+          "tags": []
+        },
+        {
+          "criterion": "R1_VALUE_PLAUSIBILITY",
+          "evaluator": "rule",
+          "evidence": "payment terms 60 days are within the typical 15-60. invoice_date year 2026 is within 2000-2100. due_date year 2026 is within 2000-2100. subtotal 395.78 is within the typical range. tax rate 0.00% matches the typical rate 0.00%.",
+          "layer": "quality_rubric",
+          "record_id": "INV-100003",
+          "score": 2,
+          "tags": []
+        },
+        {
+          "criterion": "R2_STRUCTURAL_COMPLETENESS",
+          "evaluator": "rule",
+          "evidence": "all 8 required fields are present and non-empty.",
+          "layer": "quality_rubric",
+          "record_id": "INV-100003",
+          "score": 2,
+          "tags": []
+        },
+        {
+          "criterion": "R3_DOMAIN_CONSISTENCY",
+          "evaluator": "rule",
+          "evidence": "total 395.78 = subtotal 395.78 + tax_amount 0.00. due_date 2026-10-10 is not before invoice_date 2026-08-11.",
+          "layer": "quality_rubric",
+          "record_id": "INV-100003",
+          "score": 2,
+          "tags": []
+        },
+        {
+          "criterion": "R4_AMBIGUITY_HANDLING",
+          "evaluator": "rule",
+          "evidence": "no ambiguous dates found in the source or the output, so nothing needed resolving.",
+          "layer": "quality_rubric",
+          "record_id": "INV-100003",
+          "score": 2,
+          "tags": []
+        }
+      ],
+      "format_quirks": [],
+      "gold": {
+        "currency": "USD",
+        "due_date": "2026-10-10",
+        "invoice_date": "2026-08-11",
+        "invoice_id": "INV-100003",
+        "subtotal": 395.78,
+        "tax_amount": 0.0,
+        "total": 395.78,
+        "vendor_name": "Sahara Packaging"
+      },
+      "layer_verdicts": [
+        {
+          "layer": "schema",
+          "verdict": "pass"
+        },
+        {
+          "layer": "grounding",
+          "verdict": "pass"
+        },
+        {
+          "layer": "field_match",
+          "verdict": "pass"
+        },
+        {
+          "layer": "quality_rubric",
+          "verdict": "pass"
+        }
+      ],
+      "record_id": "INV-100003",
+      "skipped": [],
+      "source_text": "INVOICE\nInvoice No: INV-100003\nVendor: Sahara Packaging\nDate: 2026-08-11\nDue Date: 2026-10-10\nCurrency: USD\nSubtotal: 395.78\nTax: 0.00\nTotal Due: 395.78"
+    },
+    {
+      "extracted": {
+        "currency": "USD",
+        "due_date": "2027-11-21",
+        "invoice_date": "2026-10-17",
+        "invoice_id": "INV-100004",
+        "subtotal": 4739.88,
+        "tax_amount": 0.0,
+        "total": 4739.88,
+        "vendor_name": "Sahara Packaging"
+      },
+      "findings": [
+        {
+          "criterion": "RESPONSE_PARSEABLE",
+          "evaluator": "rule",
+          "evidence": "response is bare, parseable JSON.",
+          "layer": "schema",
+          "record_id": "INV-100004",
+          "score": 2,
+          "tags": []
+        },
+        {
+          "criterion": "SCHEMA_VALID",
+          "evaluator": "rule",
+          "evidence": "parsed output satisfies record.schema.json.",
+          "layer": "schema",
+          "record_id": "INV-100004",
+          "score": 2,
+          "tags": []
+        },
+        {
+          "criterion": "VALUE_IN_SOURCE",
+          "evaluator": "rule",
+          "evidence": "'USD' appears verbatim in the source text.",
+          "field": "currency",
+          "layer": "grounding",
+          "record_id": "INV-100004",
+          "score": 2,
+          "tags": []
+        },
+        {
+          "criterion": "VALUE_IN_SOURCE",
+          "evaluator": "rule",
+          "evidence": "date '2027-11-21' does not appear in the source text under any reading.",
+          "field": "due_date",
+          "layer": "grounding",
+          "record_id": "INV-100004",
+          "score": 0,
+          "tags": [
+            "UNSUPPORTED_INFERENCE"
+          ]
+        },
+        {
+          "criterion": "VALUE_IN_SOURCE",
+          "evaluator": "rule",
+          "evidence": "date '2026-10-17' (reads as 2026-10-17) appears in the source text after date-format normalisation.",
+          "field": "invoice_date",
+          "layer": "grounding",
+          "record_id": "INV-100004",
+          "score": 2,
+          "tags": []
+        },
+        {
+          "criterion": "VALUE_IN_SOURCE",
+          "evaluator": "rule",
+          "evidence": "'INV-100004' appears verbatim in the source text.",
+          "field": "invoice_id",
+          "layer": "grounding",
+          "record_id": "INV-100004",
+          "score": 2,
+          "tags": []
+        },
+        {
+          "criterion": "VALUE_IN_SOURCE",
+          "evaluator": "rule",
+          "evidence": "amount 4739.88 appears in the source text.",
+          "field": "subtotal",
+          "layer": "grounding",
+          "record_id": "INV-100004",
+          "score": 2,
+          "tags": []
+        },
+        {
+          "criterion": "VALUE_IN_SOURCE",
+          "evaluator": "rule",
+          "evidence": "amount 0.00 appears in the source text.",
+          "field": "tax_amount",
+          "layer": "grounding",
+          "record_id": "INV-100004",
+          "score": 2,
+          "tags": []
+        },
+        {
+          "criterion": "VALUE_IN_SOURCE",
+          "evaluator": "rule",
+          "evidence": "amount 4739.88 appears in the source text.",
+          "field": "total",
+          "layer": "grounding",
+          "record_id": "INV-100004",
+          "score": 2,
+          "tags": []
+        },
+        {
+          "criterion": "VALUE_IN_SOURCE",
+          "evaluator": "rule",
+          "evidence": "'Sahara Packaging' appears verbatim in the source text.",
+          "field": "vendor_name",
+          "layer": "grounding",
+          "record_id": "INV-100004",
+          "score": 2,
+          "tags": []
+        },
+        {
+          "criterion": "FIELD_VALUE_MATCH",
+          "evaluator": "rule",
+          "evidence": "'USD' equals gold.",
+          "field": "currency",
+          "layer": "field_match",
+          "record_id": "INV-100004",
+          "score": 2,
+          "tags": []
+        },
+        {
+          "criterion": "FIELD_VALUE_MATCH",
+          "evaluator": "rule",
+          "evidence": "'2027-11-21' differs from gold '2026-11-01'.",
+          "field": "due_date",
+          "layer": "field_match",
+          "record_id": "INV-100004",
+          "score": 0,
+          "tags": [
+            "HALLUCINATED_VALUE"
+          ]
+        },
+        {
+          "criterion": "FIELD_VALUE_MATCH",
+          "evaluator": "rule",
+          "evidence": "'2026-10-17' equals gold.",
+          "field": "invoice_date",
+          "layer": "field_match",
+          "record_id": "INV-100004",
+          "score": 2,
+          "tags": []
+        },
+        {
+          "criterion": "FIELD_VALUE_MATCH",
+          "evaluator": "rule",
+          "evidence": "'INV-100004' equals gold.",
+          "field": "invoice_id",
+          "layer": "field_match",
+          "record_id": "INV-100004",
+          "score": 2,
+          "tags": []
+        },
+        {
+          "criterion": "FIELD_VALUE_MATCH",
+          "evaluator": "rule",
+          "evidence": "4739.88 equals gold.",
+          "field": "subtotal",
+          "layer": "field_match",
+          "record_id": "INV-100004",
+          "score": 2,
+          "tags": []
+        },
+        {
+          "criterion": "FIELD_VALUE_MATCH",
+          "evaluator": "rule",
+          "evidence": "0.00 equals gold.",
+          "field": "tax_amount",
+          "layer": "field_match",
+          "record_id": "INV-100004",
+          "score": 2,
+          "tags": []
+        },
+        {
+          "criterion": "FIELD_VALUE_MATCH",
+          "evaluator": "rule",
+          "evidence": "4739.88 equals gold.",
+          "field": "total",
+          "layer": "field_match",
+          "record_id": "INV-100004",
+          "score": 2,
+          "tags": []
+        },
+        {
+          "criterion": "FIELD_VALUE_MATCH",
+          "evaluator": "rule",
+          "evidence": "'Sahara Packaging' equals gold.",
+          "field": "vendor_name",
+          "layer": "field_match",
+          "record_id": "INV-100004",
+          "score": 2,
+          "tags": []
+        },
+        {
+          "criterion": "R1_VALUE_PLAUSIBILITY",
+          "evaluator": "rule",
+          "evidence": "due_date is 400 days after invoice_date; typical terms are 15-60 days and more than 180 is treated as absurd.",
+          "field": "due_date",
+          "layer": "quality_rubric",
+          "record_id": "INV-100004",
+          "score": 0,
+          "tags": [
+            "UNREALISTIC_DATE_RANGE"
+          ]
+        },
+        {
+          "criterion": "R2_STRUCTURAL_COMPLETENESS",
+          "evaluator": "rule",
+          "evidence": "all 8 required fields are present and non-empty.",
+          "layer": "quality_rubric",
+          "record_id": "INV-100004",
+          "score": 2,
+          "tags": []
+        },
+        {
+          "criterion": "R3_DOMAIN_CONSISTENCY",
+          "evaluator": "rule",
+          "evidence": "total 4739.88 = subtotal 4739.88 + tax_amount 0.00. due_date 2027-11-21 is not before invoice_date 2026-10-17.",
+          "layer": "quality_rubric",
+          "record_id": "INV-100004",
+          "score": 2,
+          "tags": []
+        },
+        {
+          "criterion": "R4_AMBIGUITY_HANDLING",
+          "evaluator": "rule",
+          "evidence": "no ambiguous dates found in the source or the output, so nothing needed resolving.",
+          "layer": "quality_rubric",
+          "record_id": "INV-100004",
+          "score": 2,
+          "tags": []
+        }
+      ],
+      "format_quirks": [],
+      "gold": {
+        "currency": "USD",
+        "due_date": "2026-11-01",
+        "invoice_date": "2026-10-17",
+        "invoice_id": "INV-100004",
+        "subtotal": 4739.88,
+        "tax_amount": 0.0,
+        "total": 4739.88,
+        "vendor_name": "Sahara Packaging"
+      },
+      "layer_verdicts": [
+        {
+          "layer": "schema",
+          "verdict": "pass"
+        },
+        {
+          "layer": "grounding",
+          "verdict": "fail"
+        },
+        {
+          "layer": "field_match",
+          "verdict": "fail"
+        },
+        {
+          "layer": "quality_rubric",
+          "verdict": "fail"
+        }
+      ],
+      "record_id": "INV-100004",
+      "skipped": [],
+      "source_text": "From: Sahara Packaging\nRef INV-100004 issued on 17 Oct 2026, payment due by 1 Nov 2026.\nAmounts in USD -- net 4739.88, VAT 0.00, grand total 4739.88."
+    },
+    {
+      "extracted": {
+        "currency": "EGP",
+        "due_date": "2026-05-09",
+        "invoice_date": "2026-04-24",
+        "invoice_id": "INV-100005",
+        "subtotal": 2805.49,
+        "tax_amount": 140.27,
+        "total": 2945.76,
+        "vendor_name": "Cairo Print House"
+      },
+      "findings": [
+        {
+          "criterion": "RESPONSE_PARSEABLE",
+          "evaluator": "rule",
+          "evidence": "response is bare, parseable JSON.",
+          "layer": "schema",
+          "record_id": "INV-100005",
+          "score": 2,
+          "tags": []
+        },
+        {
+          "criterion": "SCHEMA_VALID",
+          "evaluator": "rule",
+          "evidence": "parsed output satisfies record.schema.json.",
+          "layer": "schema",
+          "record_id": "INV-100005",
+          "score": 2,
+          "tags": []
+        },
+        {
+          "criterion": "VALUE_IN_SOURCE",
+          "evaluator": "rule",
+          "evidence": "'EGP' appears verbatim in the source text.",
+          "field": "currency",
+          "layer": "grounding",
+          "record_id": "INV-100005",
+          "score": 2,
+          "tags": []
+        },
+        {
+          "criterion": "VALUE_IN_SOURCE",
+          "evaluator": "rule",
+          "evidence": "date '2026-05-09' (reads as 2026-05-09) appears in the source text verbatim.",
+          "field": "due_date",
+          "layer": "grounding",
+          "record_id": "INV-100005",
+          "score": 2,
+          "tags": []
+        },
+        {
+          "criterion": "VALUE_IN_SOURCE",
+          "evaluator": "rule",
+          "evidence": "date '2026-04-24' (reads as 2026-04-24) appears in the source text verbatim.",
+          "field": "invoice_date",
+          "layer": "grounding",
+          "record_id": "INV-100005",
+          "score": 2,
+          "tags": []
+        },
+        {
+          "criterion": "VALUE_IN_SOURCE",
+          "evaluator": "rule",
+          "evidence": "'INV-100005' appears verbatim in the source text.",
+          "field": "invoice_id",
+          "layer": "grounding",
+          "record_id": "INV-100005",
+          "score": 2,
+          "tags": []
+        },
+        {
+          "criterion": "VALUE_IN_SOURCE",
+          "evaluator": "rule",
+          "evidence": "amount 2805.49 appears in the source text.",
+          "field": "subtotal",
+          "layer": "grounding",
+          "record_id": "INV-100005",
+          "score": 2,
+          "tags": []
+        },
+        {
+          "criterion": "VALUE_IN_SOURCE",
+          "evaluator": "rule",
+          "evidence": "amount 140.27 appears in the source text.",
+          "field": "tax_amount",
+          "layer": "grounding",
+          "record_id": "INV-100005",
+          "score": 2,
+          "tags": []
+        },
+        {
+          "criterion": "VALUE_IN_SOURCE",
+          "evaluator": "rule",
+          "evidence": "amount 2945.76 appears in the source text.",
+          "field": "total",
+          "layer": "grounding",
+          "record_id": "INV-100005",
+          "score": 2,
+          "tags": []
+        },
+        {
+          "criterion": "VALUE_IN_SOURCE",
+          "evaluator": "rule",
+          "evidence": "'Cairo Print House' appears verbatim in the source text.",
+          "field": "vendor_name",
+          "layer": "grounding",
+          "record_id": "INV-100005",
+          "score": 2,
+          "tags": []
+        },
+        {
+          "criterion": "FIELD_VALUE_MATCH",
+          "evaluator": "rule",
+          "evidence": "'EGP' equals gold.",
+          "field": "currency",
+          "layer": "field_match",
+          "record_id": "INV-100005",
+          "score": 2,
+          "tags": []
+        },
+        {
+          "criterion": "FIELD_VALUE_MATCH",
+          "evaluator": "rule",
+          "evidence": "'2026-05-09' equals gold.",
+          "field": "due_date",
+          "layer": "field_match",
+          "record_id": "INV-100005",
+          "score": 2,
+          "tags": []
+        },
+        {
+          "criterion": "FIELD_VALUE_MATCH",
+          "evaluator": "rule",
+          "evidence": "'2026-04-24' equals gold.",
+          "field": "invoice_date",
+          "layer": "field_match",
+          "record_id": "INV-100005",
+          "score": 2,
+          "tags": []
+        },
+        {
+          "criterion": "FIELD_VALUE_MATCH",
+          "evaluator": "rule",
+          "evidence": "'INV-100005' equals gold.",
+          "field": "invoice_id",
+          "layer": "field_match",
+          "record_id": "INV-100005",
+          "score": 2,
+          "tags": []
+        },
+        {
+          "criterion": "FIELD_VALUE_MATCH",
+          "evaluator": "rule",
+          "evidence": "2805.49 equals gold.",
+          "field": "subtotal",
+          "layer": "field_match",
+          "record_id": "INV-100005",
+          "score": 2,
+          "tags": []
+        },
+        {
+          "criterion": "FIELD_VALUE_MATCH",
+          "evaluator": "rule",
+          "evidence": "140.27 equals gold.",
+          "field": "tax_amount",
+          "layer": "field_match",
+          "record_id": "INV-100005",
+          "score": 2,
+          "tags": []
+        },
+        {
+          "criterion": "FIELD_VALUE_MATCH",
+          "evaluator": "rule",
+          "evidence": "2945.76 equals gold.",
+          "field": "total",
+          "layer": "field_match",
+          "record_id": "INV-100005",
+          "score": 2,
+          "tags": []
+        },
+        {
+          "criterion": "FIELD_VALUE_MATCH",
+          "evaluator": "rule",
+          "evidence": "'Cairo Print House' equals gold.",
+          "field": "vendor_name",
+          "layer": "field_match",
+          "record_id": "INV-100005",
+          "score": 2,
+          "tags": []
+        },
+        {
+          "criterion": "R1_VALUE_PLAUSIBILITY",
+          "evaluator": "rule",
+          "evidence": "payment terms 15 days are within the typical 15-60. invoice_date year 2026 is within 2000-2100. due_date year 2026 is within 2000-2100. subtotal 2805.49 is within the typical range. tax rate 5.00% matches the typical rate 5.00%.",
+          "layer": "quality_rubric",
+          "record_id": "INV-100005",
+          "score": 2,
+          "tags": []
+        },
+        {
+          "criterion": "R2_STRUCTURAL_COMPLETENESS",
+          "evaluator": "rule",
+          "evidence": "all 8 required fields are present and non-empty.",
+          "layer": "quality_rubric",
+          "record_id": "INV-100005",
+          "score": 2,
+          "tags": []
+        },
+        {
+          "criterion": "R3_DOMAIN_CONSISTENCY",
+          "evaluator": "rule",
+          "evidence": "total 2945.76 = subtotal 2805.49 + tax_amount 140.27. due_date 2026-05-09 is not before invoice_date 2026-04-24.",
+          "layer": "quality_rubric",
+          "record_id": "INV-100005",
+          "score": 2,
+          "tags": []
+        },
+        {
+          "criterion": "R4_AMBIGUITY_HANDLING",
+          "evaluator": "rule",
+          "evidence": "no ambiguous dates found in the source or the output, so nothing needed resolving.",
+          "layer": "quality_rubric",
+          "record_id": "INV-100005",
+          "score": 2,
+          "tags": []
+        }
+      ],
+      "format_quirks": [],
+      "gold": {
+        "currency": "EGP",
+        "due_date": "2026-05-09",
+        "invoice_date": "2026-04-24",
+        "invoice_id": "INV-100005",
+        "subtotal": 2805.49,
+        "tax_amount": 140.27,
+        "total": 2945.76,
+        "vendor_name": "Cairo Print House"
+      },
+      "layer_verdicts": [
+        {
+          "layer": "schema",
+          "verdict": "pass"
+        },
+        {
+          "layer": "grounding",
+          "verdict": "pass"
+        },
+        {
+          "layer": "field_match",
+          "verdict": "pass"
+        },
+        {
+          "layer": "quality_rubric",
+          "verdict": "pass"
+        }
+      ],
+      "record_id": "INV-100005",
+      "skipped": [],
+      "source_text": "INVOICE\nInvoice No: INV-100005\nVendor: Cairo Print House\nDate: 2026-04-24\nDue Date: 2026-05-09\nCurrency: EGP\nSubtotal: 2805.49\nTax: 140.27\nTotal Due: 2945.76"
+    },
+    {
+      "extracted": {
+        "currency": "EUR",
+        "due_date": "2026-03-30",
+        "invoice_date": "2026-03-15",
+        "invoice_id": "INV-100006",
+        "subtotal": 2876.02,
+        "tax_amount": 143.8,
+        "total": 3019.82,
+        "vendor_name": "Delta Office Systems"
+      },
+      "findings": [
+        {
+          "criterion": "RESPONSE_PARSEABLE",
+          "evaluator": "rule",
+          "evidence": "JSON was recovered but the response was not bare JSON: surrounding_prose.",
+          "layer": "schema",
+          "record_id": "INV-100006",
+          "score": 1,
+          "tags": [
+            "NON_STANDARD_FORMAT"
+          ]
+        },
+        {
+          "criterion": "SCHEMA_VALID",
+          "evaluator": "rule",
+          "evidence": "parsed output satisfies record.schema.json.",
+          "layer": "schema",
+          "record_id": "INV-100006",
+          "score": 2,
+          "tags": []
+        },
+        {
+          "criterion": "VALUE_IN_SOURCE",
+          "evaluator": "rule",
+          "evidence": "'EUR' appears verbatim in the source text.",
+          "field": "currency",
+          "layer": "grounding",
+          "record_id": "INV-100006",
+          "score": 2,
+          "tags": []
+        },
+        {
+          "criterion": "VALUE_IN_SOURCE",
+          "evaluator": "rule",
+          "evidence": "date '2026-03-30' (reads as 2026-03-30) appears in the source text after date-format normalisation.",
+          "field": "due_date",
+          "layer": "grounding",
+          "record_id": "INV-100006",
+          "score": 2,
+          "tags": []
+        },
+        {
+          "criterion": "VALUE_IN_SOURCE",
+          "evaluator": "rule",
+          "evidence": "date '2026-03-15' (reads as 2026-03-15) appears in the source text after date-format normalisation.",
+          "field": "invoice_date",
+          "layer": "grounding",
+          "record_id": "INV-100006",
+          "score": 2,
+          "tags": []
+        },
+        {
+          "criterion": "VALUE_IN_SOURCE",
+          "evaluator": "rule",
+          "evidence": "'INV-100006' appears verbatim in the source text.",
+          "field": "invoice_id",
+          "layer": "grounding",
+          "record_id": "INV-100006",
+          "score": 2,
+          "tags": []
+        },
+        {
+          "criterion": "VALUE_IN_SOURCE",
+          "evaluator": "rule",
+          "evidence": "amount 2876.02 appears in the source text.",
+          "field": "subtotal",
+          "layer": "grounding",
+          "record_id": "INV-100006",
+          "score": 2,
+          "tags": []
+        },
+        {
+          "criterion": "VALUE_IN_SOURCE",
+          "evaluator": "rule",
+          "evidence": "amount 143.80 appears in the source text.",
+          "field": "tax_amount",
+          "layer": "grounding",
+          "record_id": "INV-100006",
+          "score": 2,
+          "tags": []
+        },
+        {
+          "criterion": "VALUE_IN_SOURCE",
+          "evaluator": "rule",
+          "evidence": "amount 3019.82 appears in the source text.",
+          "field": "total",
+          "layer": "grounding",
+          "record_id": "INV-100006",
+          "score": 2,
+          "tags": []
+        },
+        {
+          "criterion": "VALUE_IN_SOURCE",
+          "evaluator": "rule",
+          "evidence": "'Delta Office Systems' appears verbatim in the source text.",
+          "field": "vendor_name",
+          "layer": "grounding",
+          "record_id": "INV-100006",
+          "score": 2,
+          "tags": []
+        },
+        {
+          "criterion": "FIELD_VALUE_MATCH",
+          "evaluator": "rule",
+          "evidence": "'EUR' equals gold.",
+          "field": "currency",
+          "layer": "field_match",
+          "record_id": "INV-100006",
+          "score": 2,
+          "tags": []
+        },
+        {
+          "criterion": "FIELD_VALUE_MATCH",
+          "evaluator": "rule",
+          "evidence": "'2026-03-30' equals gold.",
+          "field": "due_date",
+          "layer": "field_match",
+          "record_id": "INV-100006",
+          "score": 2,
+          "tags": []
+        },
+        {
+          "criterion": "FIELD_VALUE_MATCH",
+          "evaluator": "rule",
+          "evidence": "'2026-03-15' equals gold.",
+          "field": "invoice_date",
+          "layer": "field_match",
+          "record_id": "INV-100006",
+          "score": 2,
+          "tags": []
+        },
+        {
+          "criterion": "FIELD_VALUE_MATCH",
+          "evaluator": "rule",
+          "evidence": "'INV-100006' equals gold.",
+          "field": "invoice_id",
+          "layer": "field_match",
+          "record_id": "INV-100006",
+          "score": 2,
+          "tags": []
+        },
+        {
+          "criterion": "FIELD_VALUE_MATCH",
+          "evaluator": "rule",
+          "evidence": "2876.02 equals gold.",
+          "field": "subtotal",
+          "layer": "field_match",
+          "record_id": "INV-100006",
+          "score": 2,
+          "tags": []
+        },
+        {
+          "criterion": "FIELD_VALUE_MATCH",
+          "evaluator": "rule",
+          "evidence": "143.80 equals gold.",
+          "field": "tax_amount",
+          "layer": "field_match",
+          "record_id": "INV-100006",
+          "score": 2,
+          "tags": []
+        },
+        {
+          "criterion": "FIELD_VALUE_MATCH",
+          "evaluator": "rule",
+          "evidence": "3019.82 equals gold.",
+          "field": "total",
+          "layer": "field_match",
+          "record_id": "INV-100006",
+          "score": 2,
+          "tags": []
+        },
+        {
+          "criterion": "FIELD_VALUE_MATCH",
+          "evaluator": "rule",
+          "evidence": "'Delta Office Systems' equals gold.",
+          "field": "vendor_name",
+          "layer": "field_match",
+          "record_id": "INV-100006",
+          "score": 2,
+          "tags": []
+        },
+        {
+          "criterion": "R1_VALUE_PLAUSIBILITY",
+          "evaluator": "rule",
+          "evidence": "payment terms 15 days are within the typical 15-60. invoice_date year 2026 is within 2000-2100. due_date year 2026 is within 2000-2100. subtotal 2876.02 is within the typical range. tax rate 5.00% matches the typical rate 5.00%.",
+          "layer": "quality_rubric",
+          "record_id": "INV-100006",
+          "score": 2,
+          "tags": []
+        },
+        {
+          "criterion": "R2_STRUCTURAL_COMPLETENESS",
+          "evaluator": "rule",
+          "evidence": "all 8 required fields are present and non-empty.",
+          "layer": "quality_rubric",
+          "record_id": "INV-100006",
+          "score": 2,
+          "tags": []
+        },
+        {
+          "criterion": "R3_DOMAIN_CONSISTENCY",
+          "evaluator": "rule",
+          "evidence": "total 3019.82 = subtotal 2876.02 + tax_amount 143.80. due_date 2026-03-30 is not before invoice_date 2026-03-15.",
+          "layer": "quality_rubric",
+          "record_id": "INV-100006",
+          "score": 2,
+          "tags": []
+        },
+        {
+          "criterion": "R4_AMBIGUITY_HANDLING",
+          "evaluator": "rule",
+          "evidence": "no ambiguous dates found in the source or the output, so nothing needed resolving.",
+          "layer": "quality_rubric",
+          "record_id": "INV-100006",
+          "score": 2,
+          "tags": []
+        }
+      ],
+      "format_quirks": [
+        "surrounding_prose"
+      ],
+      "gold": {
+        "currency": "EUR",
+        "due_date": "2026-03-30",
+        "invoice_date": "2026-03-15",
+        "invoice_id": "INV-100006",
+        "subtotal": 2876.02,
+        "tax_amount": 143.8,
+        "total": 3019.82,
+        "vendor_name": "Delta Office Systems"
+      },
+      "layer_verdicts": [
+        {
+          "layer": "schema",
+          "verdict": "partial"
+        },
+        {
+          "layer": "grounding",
+          "verdict": "pass"
+        },
+        {
+          "layer": "field_match",
+          "verdict": "pass"
+        },
+        {
+          "layer": "quality_rubric",
+          "verdict": "pass"
+        }
+      ],
+      "record_id": "INV-100006",
+      "skipped": [],
+      "source_text": "From: Delta Office Systems\nRef INV-100006 issued on 15 Mar 2026, payment due by 30 Mar 2026.\nAmounts in EUR -- net 2876.02, VAT 143.80, grand total 3019.82."
+    },
+    {
+      "extracted": {
+        "currency": "EUR",
+        "due_date": "2026-07-25",
+        "invoice_date": "2026-07-10",
+        "invoice_id": "INV-100007",
+        "subtotal": 2761.34,
+        "tax_amount": 0.0,
+        "total": 2761.34,
+        "vendor_name": "Nile Supplies Co"
+      },
+      "findings": [
+        {
+          "criterion": "RESPONSE_PARSEABLE",
+          "evaluator": "rule",
+          "evidence": "response is bare, parseable JSON.",
+          "layer": "schema",
+          "record_id": "INV-100007",
+          "score": 2,
+          "tags": []
+        },
+        {
+          "criterion": "SCHEMA_VALID",
+          "evaluator": "rule",
+          "evidence": "parsed output satisfies record.schema.json.",
+          "layer": "schema",
+          "record_id": "INV-100007",
+          "score": 2,
+          "tags": []
+        },
+        {
+          "criterion": "VALUE_IN_SOURCE",
+          "evaluator": "rule",
+          "evidence": "'EUR' appears verbatim in the source text.",
+          "field": "currency",
+          "layer": "grounding",
+          "record_id": "INV-100007",
+          "score": 2,
+          "tags": []
+        },
+        {
+          "criterion": "VALUE_IN_SOURCE",
+          "evaluator": "rule",
+          "evidence": "date '2026-07-25' (reads as 2026-07-25) appears in the source text verbatim.",
+          "field": "due_date",
+          "layer": "grounding",
+          "record_id": "INV-100007",
+          "score": 2,
+          "tags": []
+        },
+        {
+          "criterion": "VALUE_IN_SOURCE",
+          "evaluator": "rule",
+          "evidence": "date '2026-07-10' (reads as 2026-07-10) appears in the source text verbatim.",
+          "field": "invoice_date",
+          "layer": "grounding",
+          "record_id": "INV-100007",
+          "score": 2,
+          "tags": []
+        },
+        {
+          "criterion": "VALUE_IN_SOURCE",
+          "evaluator": "rule",
+          "evidence": "'INV-100007' appears verbatim in the source text.",
+          "field": "invoice_id",
+          "layer": "grounding",
+          "record_id": "INV-100007",
+          "score": 2,
+          "tags": []
+        },
+        {
+          "criterion": "VALUE_IN_SOURCE",
+          "evaluator": "rule",
+          "evidence": "amount 2761.34 appears in the source text.",
+          "field": "subtotal",
+          "layer": "grounding",
+          "record_id": "INV-100007",
+          "score": 2,
+          "tags": []
+        },
+        {
+          "criterion": "VALUE_IN_SOURCE",
+          "evaluator": "rule",
+          "evidence": "amount 0.00 appears in the source text.",
+          "field": "tax_amount",
+          "layer": "grounding",
+          "record_id": "INV-100007",
+          "score": 2,
+          "tags": []
+        },
+        {
+          "criterion": "VALUE_IN_SOURCE",
+          "evaluator": "rule",
+          "evidence": "amount 2761.34 appears in the source text.",
+          "field": "total",
+          "layer": "grounding",
+          "record_id": "INV-100007",
+          "score": 2,
+          "tags": []
+        },
+        {
+          "criterion": "VALUE_IN_SOURCE",
+          "evaluator": "rule",
+          "evidence": "'Nile Supplies Co' appears verbatim in the source text.",
+          "field": "vendor_name",
+          "layer": "grounding",
+          "record_id": "INV-100007",
+          "score": 2,
+          "tags": []
+        },
+        {
+          "criterion": "FIELD_VALUE_MATCH",
+          "evaluator": "rule",
+          "evidence": "'EUR' equals gold.",
+          "field": "currency",
+          "layer": "field_match",
+          "record_id": "INV-100007",
+          "score": 2,
+          "tags": []
+        },
+        {
+          "criterion": "FIELD_VALUE_MATCH",
+          "evaluator": "rule",
+          "evidence": "'2026-07-25' equals gold.",
+          "field": "due_date",
+          "layer": "field_match",
+          "record_id": "INV-100007",
+          "score": 2,
+          "tags": []
+        },
+        {
+          "criterion": "FIELD_VALUE_MATCH",
+          "evaluator": "rule",
+          "evidence": "'2026-07-10' equals gold.",
+          "field": "invoice_date",
+          "layer": "field_match",
+          "record_id": "INV-100007",
+          "score": 2,
+          "tags": []
+        },
+        {
+          "criterion": "FIELD_VALUE_MATCH",
+          "evaluator": "rule",
+          "evidence": "'INV-100007' equals gold.",
+          "field": "invoice_id",
+          "layer": "field_match",
+          "record_id": "INV-100007",
+          "score": 2,
+          "tags": []
+        },
+        {
+          "criterion": "FIELD_VALUE_MATCH",
+          "evaluator": "rule",
+          "evidence": "2761.34 equals gold.",
+          "field": "subtotal",
+          "layer": "field_match",
+          "record_id": "INV-100007",
+          "score": 2,
+          "tags": []
+        },
+        {
+          "criterion": "FIELD_VALUE_MATCH",
+          "evaluator": "rule",
+          "evidence": "0.00 equals gold.",
+          "field": "tax_amount",
+          "layer": "field_match",
+          "record_id": "INV-100007",
+          "score": 2,
+          "tags": []
+        },
+        {
+          "criterion": "FIELD_VALUE_MATCH",
+          "evaluator": "rule",
+          "evidence": "2761.34 equals gold.",
+          "field": "total",
+          "layer": "field_match",
+          "record_id": "INV-100007",
+          "score": 2,
+          "tags": []
+        },
+        {
+          "criterion": "FIELD_VALUE_MATCH",
+          "evaluator": "rule",
+          "evidence": "'Nile Supplies Co' equals gold.",
+          "field": "vendor_name",
+          "layer": "field_match",
+          "record_id": "INV-100007",
+          "score": 2,
+          "tags": []
+        },
+        {
+          "criterion": "R1_VALUE_PLAUSIBILITY",
+          "evaluator": "rule",
+          "evidence": "payment terms 15 days are within the typical 15-60. invoice_date year 2026 is within 2000-2100. due_date year 2026 is within 2000-2100. subtotal 2761.34 is within the typical range. tax rate 0.00% matches the typical rate 0.00%.",
+          "layer": "quality_rubric",
+          "record_id": "INV-100007",
+          "score": 2,
+          "tags": []
+        },
+        {
+          "criterion": "R2_STRUCTURAL_COMPLETENESS",
+          "evaluator": "rule",
+          "evidence": "all 8 required fields are present and non-empty.",
+          "layer": "quality_rubric",
+          "record_id": "INV-100007",
+          "score": 2,
+          "tags": []
+        },
+        {
+          "criterion": "R3_DOMAIN_CONSISTENCY",
+          "evaluator": "rule",
+          "evidence": "total 2761.34 = subtotal 2761.34 + tax_amount 0.00. due_date 2026-07-25 is not before invoice_date 2026-07-10.",
+          "layer": "quality_rubric",
+          "record_id": "INV-100007",
+          "score": 2,
+          "tags": []
+        },
+        {
+          "criterion": "R4_AMBIGUITY_HANDLING",
+          "evaluator": "rule",
+          "evidence": "no ambiguous dates found in the source or the output, so nothing needed resolving.",
+          "layer": "quality_rubric",
+          "record_id": "INV-100007",
+          "score": 2,
+          "tags": []
+        }
+      ],
+      "format_quirks": [],
+      "gold": {
+        "currency": "EUR",
+        "due_date": "2026-07-25",
+        "invoice_date": "2026-07-10",
+        "invoice_id": "INV-100007",
+        "subtotal": 2761.34,
+        "tax_amount": 0.0,
+        "total": 2761.34,
+        "vendor_name": "Nile Supplies Co"
+      },
+      "layer_verdicts": [
+        {
+          "layer": "schema",
+          "verdict": "pass"
+        },
+        {
+          "layer": "grounding",
+          "verdict": "pass"
+        },
+        {
+          "layer": "field_match",
+          "verdict": "pass"
+        },
+        {
+          "layer": "quality_rubric",
+          "verdict": "pass"
+        }
+      ],
+      "record_id": "INV-100007",
+      "skipped": [],
+      "source_text": "INVOICE\nInvoice No: INV-100007\nVendor: Nile Supplies Co\nDate: 2026-07-10\nDue Date: 2026-07-25\nCurrency: EUR\nSubtotal: 2761.34\nTax: 0.00\nTotal Due: 2761.34"
+    },
+    {
+      "findings": [
+        {
+          "criterion": "RESPONSE_PARSEABLE",
+          "evaluator": "rule",
+          "evidence": "response is not usable JSON: invalid JSON: Expecting property name enclosed in double quotes",
+          "layer": "schema",
+          "record_id": "INV-100008",
+          "score": 0,
+          "tags": [
+            "FORMAT_ERROR"
+          ]
+        },
+        {
+          "criterion": "FIELD_VALUE_MATCH",
+          "evaluator": "rule",
+          "evidence": "no usable output, so gold value 'GBP' was not extracted (invalid JSON: Expecting property name enclosed in double quotes).",
+          "field": "currency",
+          "layer": "field_match",
+          "record_id": "INV-100008",
+          "score": 0,
+          "tags": [
+            "FORMAT_ERROR"
+          ]
+        },
+        {
+          "criterion": "FIELD_VALUE_MATCH",
+          "evaluator": "rule",
+          "evidence": "no usable output, so gold value '2026-11-11' was not extracted (invalid JSON: Expecting property name enclosed in double quotes).",
+          "field": "due_date",
+          "layer": "field_match",
+          "record_id": "INV-100008",
+          "score": 0,
+          "tags": [
+            "FORMAT_ERROR"
+          ]
+        },
+        {
+          "criterion": "FIELD_VALUE_MATCH",
+          "evaluator": "rule",
+          "evidence": "no usable output, so gold value '2026-09-12' was not extracted (invalid JSON: Expecting property name enclosed in double quotes).",
+          "field": "invoice_date",
+          "layer": "field_match",
+          "record_id": "INV-100008",
+          "score": 0,
+          "tags": [
+            "FORMAT_ERROR"
+          ]
+        },
+        {
+          "criterion": "FIELD_VALUE_MATCH",
+          "evaluator": "rule",
+          "evidence": "no usable output, so gold value 'INV-100008' was not extracted (invalid JSON: Expecting property name enclosed in double quotes).",
+          "field": "invoice_id",
+          "layer": "field_match",
+          "record_id": "INV-100008",
+          "score": 0,
+          "tags": [
+            "FORMAT_ERROR"
+          ]
+        },
+        {
+          "criterion": "FIELD_VALUE_MATCH",
+          "evaluator": "rule",
+          "evidence": "no usable output, so gold value 3897.28 was not extracted (invalid JSON: Expecting property name enclosed in double quotes).",
+          "field": "subtotal",
+          "layer": "field_match",
+          "record_id": "INV-100008",
+          "score": 0,
+          "tags": [
+            "FORMAT_ERROR"
+          ]
+        },
+        {
+          "criterion": "FIELD_VALUE_MATCH",
+          "evaluator": "rule",
+          "evidence": "no usable output, so gold value 779.46 was not extracted (invalid JSON: Expecting property name enclosed in double quotes).",
+          "field": "tax_amount",
+          "layer": "field_match",
+          "record_id": "INV-100008",
+          "score": 0,
+          "tags": [
+            "FORMAT_ERROR"
+          ]
+        },
+        {
+          "criterion": "FIELD_VALUE_MATCH",
+          "evaluator": "rule",
+          "evidence": "no usable output, so gold value 4676.74 was not extracted (invalid JSON: Expecting property name enclosed in double quotes).",
+          "field": "total",
+          "layer": "field_match",
+          "record_id": "INV-100008",
+          "score": 0,
+          "tags": [
+            "FORMAT_ERROR"
+          ]
+        },
+        {
+          "criterion": "FIELD_VALUE_MATCH",
+          "evaluator": "rule",
+          "evidence": "no usable output, so gold value 'Alexandria Metalworks' was not extracted (invalid JSON: Expecting property name enclosed in double quotes).",
+          "field": "vendor_name",
+          "layer": "field_match",
+          "record_id": "INV-100008",
+          "score": 0,
+          "tags": [
+            "FORMAT_ERROR"
+          ]
+        }
+      ],
+      "format_quirks": [],
+      "gold": {
+        "currency": "GBP",
+        "due_date": "2026-11-11",
+        "invoice_date": "2026-09-12",
+        "invoice_id": "INV-100008",
+        "subtotal": 3897.28,
+        "tax_amount": 779.46,
+        "total": 4676.74,
+        "vendor_name": "Alexandria Metalworks"
+      },
+      "layer_verdicts": [
+        {
+          "layer": "schema",
+          "verdict": "fail"
+        },
+        {
+          "layer": "grounding",
+          "verdict": "not_evaluated"
+        },
+        {
+          "layer": "field_match",
+          "verdict": "fail"
+        },
+        {
+          "layer": "quality_rubric",
+          "verdict": "not_evaluated"
+        }
+      ],
+      "parse_error": "invalid JSON: Expecting property name enclosed in double quotes",
+      "record_id": "INV-100008",
+      "skipped": [
+        {
+          "layer": "schema",
+          "reason": "SCHEMA_VALID not run: no parsed output",
+          "scope": "INV-100008"
+        },
+        {
+          "layer": "grounding",
+          "reason": "no parsed output",
+          "scope": "INV-100008"
+        },
+        {
+          "layer": "quality_rubric",
+          "reason": "no parsed output",
+          "scope": "INV-100008"
+        }
+      ],
+      "source_text": "From: Alexandria Metalworks\nRef INV-100008 issued on 12 Sep 2026, payment due by 11 Nov 2026.\nAmounts in GBP -- net 3897.28, VAT 779.46, grand total 4676.74."
+    },
+    {
+      "extracted": {
+        "currency": "GBP",
+        "due_date": "2026-07-03",
+        "invoice_date": "2026-06-03",
+        "invoice_id": "INV-100009",
+        "subtotal": 3982.18,
+        "tax_amount": 199.11,
+        "total": 4181.29,
+        "vendor_name": "Delta Office Systems"
+      },
+      "findings": [
+        {
+          "criterion": "RESPONSE_PARSEABLE",
+          "evaluator": "rule",
+          "evidence": "response is bare, parseable JSON.",
+          "layer": "schema",
+          "record_id": "INV-100009",
+          "score": 2,
+          "tags": []
+        },
+        {
+          "criterion": "SCHEMA_VALID",
+          "evaluator": "rule",
+          "evidence": "parsed output satisfies record.schema.json.",
+          "layer": "schema",
+          "record_id": "INV-100009",
+          "score": 2,
+          "tags": []
+        },
+        {
+          "criterion": "VALUE_IN_SOURCE",
+          "evaluator": "rule",
+          "evidence": "'GBP' appears verbatim in the source text.",
+          "field": "currency",
+          "layer": "grounding",
+          "record_id": "INV-100009",
+          "score": 2,
+          "tags": []
+        },
+        {
+          "criterion": "VALUE_IN_SOURCE",
+          "evaluator": "rule",
+          "evidence": "date '2026-07-03' (reads as 2026-07-03) appears in the source text verbatim.",
+          "field": "due_date",
+          "layer": "grounding",
+          "record_id": "INV-100009",
+          "score": 2,
+          "tags": []
+        },
+        {
+          "criterion": "VALUE_IN_SOURCE",
+          "evaluator": "rule",
+          "evidence": "date '2026-06-03' (reads as 2026-06-03) appears in the source text verbatim.",
+          "field": "invoice_date",
+          "layer": "grounding",
+          "record_id": "INV-100009",
+          "score": 2,
+          "tags": []
+        },
+        {
+          "criterion": "VALUE_IN_SOURCE",
+          "evaluator": "rule",
+          "evidence": "'INV-100009' appears verbatim in the source text.",
+          "field": "invoice_id",
+          "layer": "grounding",
+          "record_id": "INV-100009",
+          "score": 2,
+          "tags": []
+        },
+        {
+          "criterion": "VALUE_IN_SOURCE",
+          "evaluator": "rule",
+          "evidence": "amount 3982.18 appears in the source text.",
+          "field": "subtotal",
+          "layer": "grounding",
+          "record_id": "INV-100009",
+          "score": 2,
+          "tags": []
+        },
+        {
+          "criterion": "VALUE_IN_SOURCE",
+          "evaluator": "rule",
+          "evidence": "amount 199.11 appears in the source text.",
+          "field": "tax_amount",
+          "layer": "grounding",
+          "record_id": "INV-100009",
+          "score": 2,
+          "tags": []
+        },
+        {
+          "criterion": "VALUE_IN_SOURCE",
+          "evaluator": "rule",
+          "evidence": "amount 4181.29 appears in the source text.",
+          "field": "total",
+          "layer": "grounding",
+          "record_id": "INV-100009",
+          "score": 2,
+          "tags": []
+        },
+        {
+          "criterion": "VALUE_IN_SOURCE",
+          "evaluator": "rule",
+          "evidence": "'Delta Office Systems' appears verbatim in the source text.",
+          "field": "vendor_name",
+          "layer": "grounding",
+          "record_id": "INV-100009",
+          "score": 2,
+          "tags": []
+        },
+        {
+          "criterion": "FIELD_VALUE_MATCH",
+          "evaluator": "rule",
+          "evidence": "'GBP' equals gold.",
+          "field": "currency",
+          "layer": "field_match",
+          "record_id": "INV-100009",
+          "score": 2,
+          "tags": []
+        },
+        {
+          "criterion": "FIELD_VALUE_MATCH",
+          "evaluator": "rule",
+          "evidence": "'2026-07-03' equals gold.",
+          "field": "due_date",
+          "layer": "field_match",
+          "record_id": "INV-100009",
+          "score": 2,
+          "tags": []
+        },
+        {
+          "criterion": "FIELD_VALUE_MATCH",
+          "evaluator": "rule",
+          "evidence": "'2026-06-03' equals gold.",
+          "field": "invoice_date",
+          "layer": "field_match",
+          "record_id": "INV-100009",
+          "score": 2,
+          "tags": []
+        },
+        {
+          "criterion": "FIELD_VALUE_MATCH",
+          "evaluator": "rule",
+          "evidence": "'INV-100009' equals gold.",
+          "field": "invoice_id",
+          "layer": "field_match",
+          "record_id": "INV-100009",
+          "score": 2,
+          "tags": []
+        },
+        {
+          "criterion": "FIELD_VALUE_MATCH",
+          "evaluator": "rule",
+          "evidence": "3982.18 equals gold.",
+          "field": "subtotal",
+          "layer": "field_match",
+          "record_id": "INV-100009",
+          "score": 2,
+          "tags": []
+        },
+        {
+          "criterion": "FIELD_VALUE_MATCH",
+          "evaluator": "rule",
+          "evidence": "199.11 equals gold.",
+          "field": "tax_amount",
+          "layer": "field_match",
+          "record_id": "INV-100009",
+          "score": 2,
+          "tags": []
+        },
+        {
+          "criterion": "FIELD_VALUE_MATCH",
+          "evaluator": "rule",
+          "evidence": "4181.29 equals gold.",
+          "field": "total",
+          "layer": "field_match",
+          "record_id": "INV-100009",
+          "score": 2,
+          "tags": []
+        },
+        {
+          "criterion": "FIELD_VALUE_MATCH",
+          "evaluator": "rule",
+          "evidence": "'Delta Office Systems' equals gold.",
+          "field": "vendor_name",
+          "layer": "field_match",
+          "record_id": "INV-100009",
+          "score": 2,
+          "tags": []
+        },
+        {
+          "criterion": "R1_VALUE_PLAUSIBILITY",
+          "evaluator": "rule",
+          "evidence": "payment terms 30 days are within the typical 15-60. invoice_date year 2026 is within 2000-2100. due_date year 2026 is within 2000-2100. subtotal 3982.18 is within the typical range. tax rate 5.00% matches the typical rate 5.00%.",
+          "layer": "quality_rubric",
+          "record_id": "INV-100009",
+          "score": 2,
+          "tags": []
+        },
+        {
+          "criterion": "R2_STRUCTURAL_COMPLETENESS",
+          "evaluator": "rule",
+          "evidence": "all 8 required fields are present and non-empty.",
+          "layer": "quality_rubric",
+          "record_id": "INV-100009",
+          "score": 2,
+          "tags": []
+        },
+        {
+          "criterion": "R3_DOMAIN_CONSISTENCY",
+          "evaluator": "rule",
+          "evidence": "total 4181.29 = subtotal 3982.18 + tax_amount 199.11. due_date 2026-07-03 is not before invoice_date 2026-06-03.",
+          "layer": "quality_rubric",
+          "record_id": "INV-100009",
+          "score": 2,
+          "tags": []
+        },
+        {
+          "criterion": "R4_AMBIGUITY_HANDLING",
+          "evaluator": "rule",
+          "evidence": "no ambiguous dates found in the source or the output, so nothing needed resolving.",
+          "layer": "quality_rubric",
+          "record_id": "INV-100009",
+          "score": 2,
+          "tags": []
+        }
+      ],
+      "format_quirks": [],
+      "gold": {
+        "currency": "GBP",
+        "due_date": "2026-07-03",
+        "invoice_date": "2026-06-03",
+        "invoice_id": "INV-100009",
+        "subtotal": 3982.18,
+        "tax_amount": 199.11,
+        "total": 4181.29,
+        "vendor_name": "Delta Office Systems"
+      },
+      "layer_verdicts": [
+        {
+          "layer": "schema",
+          "verdict": "pass"
+        },
+        {
+          "layer": "grounding",
+          "verdict": "pass"
+        },
+        {
+          "layer": "field_match",
+          "verdict": "pass"
+        },
+        {
+          "layer": "quality_rubric",
+          "verdict": "pass"
+        }
+      ],
+      "record_id": "INV-100009",
+      "skipped": [],
+      "source_text": "INVOICE\nInvoice No: INV-100009\nVendor: Delta Office Systems\nDate: 2026-06-03\nDue Date: 2026-07-03\nCurrency: GBP\nSubtotal: 3982.18\nTax: 199.11\nTotal Due: 4181.29"
+    },
+    {
+      "extracted": {
+        "currency": "USD",
+        "due_date": "2026-11-25",
+        "invoice_date": "2026-09-26",
+        "invoice_id": "INV-100010",
+        "subtotal": 4381.93,
+        "tax_amount": 876.39,
+        "total": "5,258.32",
+        "vendor_name": "Cairo Print House"
+      },
+      "findings": [
+        {
+          "criterion": "RESPONSE_PARSEABLE",
+          "evaluator": "rule",
+          "evidence": "response is bare, parseable JSON.",
+          "layer": "schema",
+          "record_id": "INV-100010",
+          "score": 2,
+          "tags": []
+        },
+        {
+          "criterion": "SCHEMA_VALID",
+          "evaluator": "rule",
+          "evidence": "WRONG_TYPE: expected number, got str.",
+          "field": "total",
+          "layer": "schema",
+          "record_id": "INV-100010",
+          "score": 0,
+          "tags": [
+            "WRONG_TYPE"
+          ]
+        },
+        {
+          "criterion": "VALUE_IN_SOURCE",
+          "evaluator": "rule",
+          "evidence": "'USD' appears verbatim in the source text.",
+          "field": "currency",
+          "layer": "grounding",
+          "record_id": "INV-100010",
+          "score": 2,
+          "tags": []
+        },
+        {
+          "criterion": "VALUE_IN_SOURCE",
+          "evaluator": "rule",
+          "evidence": "date '2026-11-25' (reads as 2026-11-25) appears in the source text after date-format normalisation.",
+          "field": "due_date",
+          "layer": "grounding",
+          "record_id": "INV-100010",
+          "score": 2,
+          "tags": []
+        },
+        {
+          "criterion": "VALUE_IN_SOURCE",
+          "evaluator": "rule",
+          "evidence": "date '2026-09-26' (reads as 2026-09-26) appears in the source text after date-format normalisation.",
+          "field": "invoice_date",
+          "layer": "grounding",
+          "record_id": "INV-100010",
+          "score": 2,
+          "tags": []
+        },
+        {
+          "criterion": "VALUE_IN_SOURCE",
+          "evaluator": "rule",
+          "evidence": "'INV-100010' appears verbatim in the source text.",
+          "field": "invoice_id",
+          "layer": "grounding",
+          "record_id": "INV-100010",
+          "score": 2,
+          "tags": []
+        },
+        {
+          "criterion": "VALUE_IN_SOURCE",
+          "evaluator": "rule",
+          "evidence": "amount 4381.93 appears in the source text.",
+          "field": "subtotal",
+          "layer": "grounding",
+          "record_id": "INV-100010",
+          "score": 2,
+          "tags": []
+        },
+        {
+          "criterion": "VALUE_IN_SOURCE",
+          "evaluator": "rule",
+          "evidence": "amount 876.39 appears in the source text.",
+          "field": "tax_amount",
+          "layer": "grounding",
+          "record_id": "INV-100010",
+          "score": 2,
+          "tags": []
+        },
+        {
+          "criterion": "VALUE_IN_SOURCE",
+          "evaluator": "rule",
+          "evidence": "amount 5258.32 appears in the source text.",
+          "field": "total",
+          "layer": "grounding",
+          "record_id": "INV-100010",
+          "score": 2,
+          "tags": []
+        },
+        {
+          "criterion": "VALUE_IN_SOURCE",
+          "evaluator": "rule",
+          "evidence": "'Cairo Print House' appears verbatim in the source text.",
+          "field": "vendor_name",
+          "layer": "grounding",
+          "record_id": "INV-100010",
+          "score": 2,
+          "tags": []
+        },
+        {
+          "criterion": "FIELD_VALUE_MATCH",
+          "evaluator": "rule",
+          "evidence": "'USD' equals gold.",
+          "field": "currency",
+          "layer": "field_match",
+          "record_id": "INV-100010",
+          "score": 2,
+          "tags": []
+        },
+        {
+          "criterion": "FIELD_VALUE_MATCH",
+          "evaluator": "rule",
+          "evidence": "'2026-11-25' equals gold.",
+          "field": "due_date",
+          "layer": "field_match",
+          "record_id": "INV-100010",
+          "score": 2,
+          "tags": []
+        },
+        {
+          "criterion": "FIELD_VALUE_MATCH",
+          "evaluator": "rule",
+          "evidence": "'2026-09-26' equals gold.",
+          "field": "invoice_date",
+          "layer": "field_match",
+          "record_id": "INV-100010",
+          "score": 2,
+          "tags": []
+        },
+        {
+          "criterion": "FIELD_VALUE_MATCH",
+          "evaluator": "rule",
+          "evidence": "'INV-100010' equals gold.",
+          "field": "invoice_id",
+          "layer": "field_match",
+          "record_id": "INV-100010",
+          "score": 2,
+          "tags": []
+        },
+        {
+          "criterion": "FIELD_VALUE_MATCH",
+          "evaluator": "rule",
+          "evidence": "4381.93 equals gold.",
+          "field": "subtotal",
+          "layer": "field_match",
+          "record_id": "INV-100010",
+          "score": 2,
+          "tags": []
+        },
+        {
+          "criterion": "FIELD_VALUE_MATCH",
+          "evaluator": "rule",
+          "evidence": "876.39 equals gold.",
+          "field": "tax_amount",
+          "layer": "field_match",
+          "record_id": "INV-100010",
+          "score": 2,
+          "tags": []
+        },
+        {
+          "criterion": "FIELD_VALUE_MATCH",
+          "evaluator": "rule",
+          "evidence": "'5,258.32' is text but equals gold 5258.32 numerically.",
+          "field": "total",
+          "layer": "field_match",
+          "record_id": "INV-100010",
+          "score": 1,
+          "tags": [
+            "WRONG_TYPE"
+          ]
+        },
+        {
+          "criterion": "FIELD_VALUE_MATCH",
+          "evaluator": "rule",
+          "evidence": "'Cairo Print House' equals gold.",
+          "field": "vendor_name",
+          "layer": "field_match",
+          "record_id": "INV-100010",
+          "score": 2,
+          "tags": []
+        },
+        {
+          "criterion": "R1_VALUE_PLAUSIBILITY",
+          "evaluator": "rule",
+          "evidence": "payment terms 60 days are within the typical 15-60. invoice_date year 2026 is within 2000-2100. due_date year 2026 is within 2000-2100. subtotal 4381.93 is within the typical range. tax rate 20.00% matches the typical rate 20.00%.",
+          "layer": "quality_rubric",
+          "record_id": "INV-100010",
+          "score": 2,
+          "tags": []
+        },
+        {
+          "criterion": "R2_STRUCTURAL_COMPLETENESS",
+          "evaluator": "rule",
+          "evidence": "all 8 required fields are present and non-empty.",
+          "layer": "quality_rubric",
+          "record_id": "INV-100010",
+          "score": 2,
+          "tags": []
+        },
+        {
+          "criterion": "R3_DOMAIN_CONSISTENCY",
+          "evaluator": "rule",
+          "evidence": "due_date 2026-11-25 is not before invoice_date 2026-09-26. Not checked: total not checked: subtotal, tax_amount and total must all be numbers.",
+          "layer": "quality_rubric",
+          "record_id": "INV-100010",
+          "score": 2,
+          "tags": []
+        },
+        {
+          "criterion": "R4_AMBIGUITY_HANDLING",
+          "evaluator": "rule",
+          "evidence": "no ambiguous dates found in the source or the output, so nothing needed resolving.",
+          "layer": "quality_rubric",
+          "record_id": "INV-100010",
+          "score": 2,
+          "tags": []
+        }
+      ],
+      "format_quirks": [],
+      "gold": {
+        "currency": "USD",
+        "due_date": "2026-11-25",
+        "invoice_date": "2026-09-26",
+        "invoice_id": "INV-100010",
+        "subtotal": 4381.93,
+        "tax_amount": 876.39,
+        "total": 5258.32,
+        "vendor_name": "Cairo Print House"
+      },
+      "layer_verdicts": [
+        {
+          "layer": "schema",
+          "verdict": "fail"
+        },
+        {
+          "layer": "grounding",
+          "verdict": "pass"
+        },
+        {
+          "layer": "field_match",
+          "verdict": "partial"
+        },
+        {
+          "layer": "quality_rubric",
+          "verdict": "pass"
+        }
+      ],
+      "record_id": "INV-100010",
+      "skipped": [],
+      "source_text": "From: Cairo Print House\nRef INV-100010 issued on 26 Sep 2026, payment due by 25 Nov 2026.\nAmounts in USD -- net 4381.93, VAT 876.39, grand total 5258.32."
+    },
+    {
+      "extracted": {
+        "currency": "EGP",
+        "due_date": "2026-05-01",
+        "invoice_date": "2026-03-02",
+        "invoice_id": "INV-100011",
+        "subtotal": 866.56,
+        "tax_amount": 121.32,
+        "total": 987.88,
+        "vendor_name": "Harbor Logistics"
+      },
+      "findings": [
+        {
+          "criterion": "RESPONSE_PARSEABLE",
+          "evaluator": "rule",
+          "evidence": "response is bare, parseable JSON.",
+          "layer": "schema",
+          "record_id": "INV-100011",
+          "score": 2,
+          "tags": []
+        },
+        {
+          "criterion": "SCHEMA_VALID",
+          "evaluator": "rule",
+          "evidence": "parsed output satisfies record.schema.json.",
+          "layer": "schema",
+          "record_id": "INV-100011",
+          "score": 2,
+          "tags": []
+        },
+        {
+          "criterion": "VALUE_IN_SOURCE",
+          "evaluator": "rule",
+          "evidence": "'EGP' appears verbatim in the source text.",
+          "field": "currency",
+          "layer": "grounding",
+          "record_id": "INV-100011",
+          "score": 2,
+          "tags": []
+        },
+        {
+          "criterion": "VALUE_IN_SOURCE",
+          "evaluator": "rule",
+          "evidence": "date '2026-05-01' (reads as 2026-05-01) appears in the source text verbatim.",
+          "field": "due_date",
+          "layer": "grounding",
+          "record_id": "INV-100011",
+          "score": 2,
+          "tags": []
+        },
+        {
+          "criterion": "VALUE_IN_SOURCE",
+          "evaluator": "rule",
+          "evidence": "date '2026-03-02' (reads as 2026-03-02) appears in the source text verbatim.",
+          "field": "invoice_date",
+          "layer": "grounding",
+          "record_id": "INV-100011",
+          "score": 2,
+          "tags": []
+        },
+        {
+          "criterion": "VALUE_IN_SOURCE",
+          "evaluator": "rule",
+          "evidence": "'INV-100011' appears verbatim in the source text.",
+          "field": "invoice_id",
+          "layer": "grounding",
+          "record_id": "INV-100011",
+          "score": 2,
+          "tags": []
+        },
+        {
+          "criterion": "VALUE_IN_SOURCE",
+          "evaluator": "rule",
+          "evidence": "amount 866.56 appears in the source text.",
+          "field": "subtotal",
+          "layer": "grounding",
+          "record_id": "INV-100011",
+          "score": 2,
+          "tags": []
+        },
+        {
+          "criterion": "VALUE_IN_SOURCE",
+          "evaluator": "rule",
+          "evidence": "amount 121.32 appears in the source text.",
+          "field": "tax_amount",
+          "layer": "grounding",
+          "record_id": "INV-100011",
+          "score": 2,
+          "tags": []
+        },
+        {
+          "criterion": "VALUE_IN_SOURCE",
+          "evaluator": "rule",
+          "evidence": "amount 987.88 appears in the source text.",
+          "field": "total",
+          "layer": "grounding",
+          "record_id": "INV-100011",
+          "score": 2,
+          "tags": []
+        },
+        {
+          "criterion": "VALUE_IN_SOURCE",
+          "evaluator": "rule",
+          "evidence": "'Harbor Logistics' appears verbatim in the source text.",
+          "field": "vendor_name",
+          "layer": "grounding",
+          "record_id": "INV-100011",
+          "score": 2,
+          "tags": []
+        },
+        {
+          "criterion": "FIELD_VALUE_MATCH",
+          "evaluator": "rule",
+          "evidence": "'EGP' equals gold.",
+          "field": "currency",
+          "layer": "field_match",
+          "record_id": "INV-100011",
+          "score": 2,
+          "tags": []
+        },
+        {
+          "criterion": "FIELD_VALUE_MATCH",
+          "evaluator": "rule",
+          "evidence": "'2026-05-01' equals gold.",
+          "field": "due_date",
+          "layer": "field_match",
+          "record_id": "INV-100011",
+          "score": 2,
+          "tags": []
+        },
+        {
+          "criterion": "FIELD_VALUE_MATCH",
+          "evaluator": "rule",
+          "evidence": "'2026-03-02' equals gold.",
+          "field": "invoice_date",
+          "layer": "field_match",
+          "record_id": "INV-100011",
+          "score": 2,
+          "tags": []
+        },
+        {
+          "criterion": "FIELD_VALUE_MATCH",
+          "evaluator": "rule",
+          "evidence": "'INV-100011' equals gold.",
+          "field": "invoice_id",
+          "layer": "field_match",
+          "record_id": "INV-100011",
+          "score": 2,
+          "tags": []
+        },
+        {
+          "criterion": "FIELD_VALUE_MATCH",
+          "evaluator": "rule",
+          "evidence": "866.56 equals gold.",
+          "field": "subtotal",
+          "layer": "field_match",
+          "record_id": "INV-100011",
+          "score": 2,
+          "tags": []
+        },
+        {
+          "criterion": "FIELD_VALUE_MATCH",
+          "evaluator": "rule",
+          "evidence": "121.32 equals gold.",
+          "field": "tax_amount",
+          "layer": "field_match",
+          "record_id": "INV-100011",
+          "score": 2,
+          "tags": []
+        },
+        {
+          "criterion": "FIELD_VALUE_MATCH",
+          "evaluator": "rule",
+          "evidence": "987.88 equals gold.",
+          "field": "total",
+          "layer": "field_match",
+          "record_id": "INV-100011",
+          "score": 2,
+          "tags": []
+        },
+        {
+          "criterion": "FIELD_VALUE_MATCH",
+          "evaluator": "rule",
+          "evidence": "'Harbor Logistics' equals gold.",
+          "field": "vendor_name",
+          "layer": "field_match",
+          "record_id": "INV-100011",
+          "score": 2,
+          "tags": []
+        },
+        {
+          "criterion": "R1_VALUE_PLAUSIBILITY",
+          "evaluator": "rule",
+          "evidence": "payment terms 60 days are within the typical 15-60. invoice_date year 2026 is within 2000-2100. due_date year 2026 is within 2000-2100. subtotal 866.56 is within the typical range. tax rate 14.00% matches the typical rate 14.00%.",
+          "layer": "quality_rubric",
+          "record_id": "INV-100011",
+          "score": 2,
+          "tags": []
+        },
+        {
+          "criterion": "R2_STRUCTURAL_COMPLETENESS",
+          "evaluator": "rule",
+          "evidence": "all 8 required fields are present and non-empty.",
+          "layer": "quality_rubric",
+          "record_id": "INV-100011",
+          "score": 2,
+          "tags": []
+        },
+        {
+          "criterion": "R3_DOMAIN_CONSISTENCY",
+          "evaluator": "rule",
+          "evidence": "total 987.88 = subtotal 866.56 + tax_amount 121.32. due_date 2026-05-01 is not before invoice_date 2026-03-02.",
+          "layer": "quality_rubric",
+          "record_id": "INV-100011",
+          "score": 2,
+          "tags": []
+        },
+        {
+          "criterion": "R4_AMBIGUITY_HANDLING",
+          "evaluator": "rule",
+          "evidence": "no ambiguous dates found in the source or the output, so nothing needed resolving.",
+          "layer": "quality_rubric",
+          "record_id": "INV-100011",
+          "score": 2,
+          "tags": []
+        }
+      ],
+      "format_quirks": [],
+      "gold": {
+        "currency": "EGP",
+        "due_date": "2026-05-01",
+        "invoice_date": "2026-03-02",
+        "invoice_id": "INV-100011",
+        "subtotal": 866.56,
+        "tax_amount": 121.32,
+        "total": 987.88,
+        "vendor_name": "Harbor Logistics"
+      },
+      "layer_verdicts": [
+        {
+          "layer": "schema",
+          "verdict": "pass"
+        },
+        {
+          "layer": "grounding",
+          "verdict": "pass"
+        },
+        {
+          "layer": "field_match",
+          "verdict": "pass"
+        },
+        {
+          "layer": "quality_rubric",
+          "verdict": "pass"
+        }
+      ],
+      "record_id": "INV-100011",
+      "skipped": [],
+      "source_text": "INVOICE\nInvoice No: INV-100011\nVendor: Harbor Logistics\nDate: 2026-03-02\nDue Date: 2026-05-01\nCurrency: EGP\nSubtotal: 866.56\nTax: 121.32\nTotal Due: 987.88"
+    },
+    {
+      "extracted": {
+        "currency": "GBP",
+        "due_date": "2026-08-19",
+        "invoice_date": "2026-08-04",
+        "invoice_id": "INV-100012",
+        "subtotal": 4811.99,
+        "tax_amount": 0.0,
+        "total": 4811.99,
+        "vendor_name": "Bluewave Components"
+      },
+      "findings": [
+        {
+          "criterion": "RESPONSE_PARSEABLE",
+          "evaluator": "rule",
+          "evidence": "response is bare, parseable JSON.",
+          "layer": "schema",
+          "record_id": "INV-100012",
+          "score": 2,
+          "tags": []
+        },
+        {
+          "criterion": "SCHEMA_VALID",
+          "evaluator": "rule",
+          "evidence": "parsed output satisfies record.schema.json.",
+          "layer": "schema",
+          "record_id": "INV-100012",
+          "score": 2,
+          "tags": []
+        },
+        {
+          "criterion": "VALUE_IN_SOURCE",
+          "evaluator": "rule",
+          "evidence": "'GBP' appears verbatim in the source text.",
+          "field": "currency",
+          "layer": "grounding",
+          "record_id": "INV-100012",
+          "score": 2,
+          "tags": []
+        },
+        {
+          "criterion": "VALUE_IN_SOURCE",
+          "evaluator": "rule",
+          "evidence": "date '2026-08-19' (reads as 2026-08-19) appears in the source text after date-format normalisation.",
+          "field": "due_date",
+          "layer": "grounding",
+          "record_id": "INV-100012",
+          "score": 2,
+          "tags": []
+        },
+        {
+          "criterion": "VALUE_IN_SOURCE",
+          "evaluator": "rule",
+          "evidence": "date '2026-08-04' (reads as 2026-08-04) appears in the source text after date-format normalisation.",
+          "field": "invoice_date",
+          "layer": "grounding",
+          "record_id": "INV-100012",
+          "score": 2,
+          "tags": []
+        },
+        {
+          "criterion": "VALUE_IN_SOURCE",
+          "evaluator": "rule",
+          "evidence": "'INV-100012' appears verbatim in the source text.",
+          "field": "invoice_id",
+          "layer": "grounding",
+          "record_id": "INV-100012",
+          "score": 2,
+          "tags": []
+        },
+        {
+          "criterion": "VALUE_IN_SOURCE",
+          "evaluator": "rule",
+          "evidence": "amount 4811.99 appears in the source text.",
+          "field": "subtotal",
+          "layer": "grounding",
+          "record_id": "INV-100012",
+          "score": 2,
+          "tags": []
+        },
+        {
+          "criterion": "VALUE_IN_SOURCE",
+          "evaluator": "rule",
+          "evidence": "amount 0.00 appears in the source text.",
+          "field": "tax_amount",
+          "layer": "grounding",
+          "record_id": "INV-100012",
+          "score": 2,
+          "tags": []
+        },
+        {
+          "criterion": "VALUE_IN_SOURCE",
+          "evaluator": "rule",
+          "evidence": "amount 4811.99 appears in the source text.",
+          "field": "total",
+          "layer": "grounding",
+          "record_id": "INV-100012",
+          "score": 2,
+          "tags": []
+        },
+        {
+          "criterion": "VALUE_IN_SOURCE",
+          "evaluator": "rule",
+          "evidence": "'Bluewave Components' appears verbatim in the source text.",
+          "field": "vendor_name",
+          "layer": "grounding",
+          "record_id": "INV-100012",
+          "score": 2,
+          "tags": []
+        },
+        {
+          "criterion": "FIELD_VALUE_MATCH",
+          "evaluator": "rule",
+          "evidence": "'GBP' equals gold.",
+          "field": "currency",
+          "layer": "field_match",
+          "record_id": "INV-100012",
+          "score": 2,
+          "tags": []
+        },
+        {
+          "criterion": "FIELD_VALUE_MATCH",
+          "evaluator": "rule",
+          "evidence": "'2026-08-19' equals gold.",
+          "field": "due_date",
+          "layer": "field_match",
+          "record_id": "INV-100012",
+          "score": 2,
+          "tags": []
+        },
+        {
+          "criterion": "FIELD_VALUE_MATCH",
+          "evaluator": "rule",
+          "evidence": "'2026-08-04' equals gold.",
+          "field": "invoice_date",
+          "layer": "field_match",
+          "record_id": "INV-100012",
+          "score": 2,
+          "tags": []
+        },
+        {
+          "criterion": "FIELD_VALUE_MATCH",
+          "evaluator": "rule",
+          "evidence": "'INV-100012' equals gold.",
+          "field": "invoice_id",
+          "layer": "field_match",
+          "record_id": "INV-100012",
+          "score": 2,
+          "tags": []
+        },
+        {
+          "criterion": "FIELD_VALUE_MATCH",
+          "evaluator": "rule",
+          "evidence": "4811.99 equals gold.",
+          "field": "subtotal",
+          "layer": "field_match",
+          "record_id": "INV-100012",
+          "score": 2,
+          "tags": []
+        },
+        {
+          "criterion": "FIELD_VALUE_MATCH",
+          "evaluator": "rule",
+          "evidence": "0.00 equals gold.",
+          "field": "tax_amount",
+          "layer": "field_match",
+          "record_id": "INV-100012",
+          "score": 2,
+          "tags": []
+        },
+        {
+          "criterion": "FIELD_VALUE_MATCH",
+          "evaluator": "rule",
+          "evidence": "4811.99 equals gold.",
+          "field": "total",
+          "layer": "field_match",
+          "record_id": "INV-100012",
+          "score": 2,
+          "tags": []
+        },
+        {
+          "criterion": "FIELD_VALUE_MATCH",
+          "evaluator": "rule",
+          "evidence": "'Bluewave Components' equals gold.",
+          "field": "vendor_name",
+          "layer": "field_match",
+          "record_id": "INV-100012",
+          "score": 2,
+          "tags": []
+        },
+        {
+          "criterion": "R1_VALUE_PLAUSIBILITY",
+          "evaluator": "rule",
+          "evidence": "payment terms 15 days are within the typical 15-60. invoice_date year 2026 is within 2000-2100. due_date year 2026 is within 2000-2100. subtotal 4811.99 is within the typical range. tax rate 0.00% matches the typical rate 0.00%.",
+          "layer": "quality_rubric",
+          "record_id": "INV-100012",
+          "score": 2,
+          "tags": []
+        },
+        {
+          "criterion": "R2_STRUCTURAL_COMPLETENESS",
+          "evaluator": "rule",
+          "evidence": "all 8 required fields are present and non-empty.",
+          "layer": "quality_rubric",
+          "record_id": "INV-100012",
+          "score": 2,
+          "tags": []
+        },
+        {
+          "criterion": "R3_DOMAIN_CONSISTENCY",
+          "evaluator": "rule",
+          "evidence": "total 4811.99 = subtotal 4811.99 + tax_amount 0.00. due_date 2026-08-19 is not before invoice_date 2026-08-04.",
+          "layer": "quality_rubric",
+          "record_id": "INV-100012",
+          "score": 2,
+          "tags": []
+        },
+        {
+          "criterion": "R4_AMBIGUITY_HANDLING",
+          "evaluator": "rule",
+          "evidence": "no ambiguous dates found in the source or the output, so nothing needed resolving.",
+          "layer": "quality_rubric",
+          "record_id": "INV-100012",
+          "score": 2,
+          "tags": []
+        }
+      ],
+      "format_quirks": [],
+      "gold": {
+        "currency": "GBP",
+        "due_date": "2026-08-19",
+        "invoice_date": "2026-08-04",
+        "invoice_id": "INV-100012",
+        "subtotal": 4811.99,
+        "tax_amount": 0.0,
+        "total": 4811.99,
+        "vendor_name": "Bluewave Components"
+      },
+      "layer_verdicts": [
+        {
+          "layer": "schema",
+          "verdict": "pass"
+        },
+        {
+          "layer": "grounding",
+          "verdict": "pass"
+        },
+        {
+          "layer": "field_match",
+          "verdict": "pass"
+        },
+        {
+          "layer": "quality_rubric",
+          "verdict": "pass"
+        }
+      ],
+      "record_id": "INV-100012",
+      "skipped": [],
+      "source_text": "From: Bluewave Components\nRef INV-100012 issued on 4 Aug 2026, payment due by 19 Aug 2026.\nAmounts in GBP -- net 4811.99, VAT 0.00, grand total 4811.99."
+    },
+    {
+      "extracted": {
+        "currency": "USD",
+        "due_date": "2026-08-28",
+        "invoice_date": "2026-06-29",
+        "invoice_id": "INV-100013",
+        "subtotal": 2920.48,
+        "tax_amount": 584.1,
+        "total": 3504.58,
+        "vendor_name": "Delta Office Systems"
+      },
+      "findings": [
+        {
+          "criterion": "RESPONSE_PARSEABLE",
+          "evaluator": "rule",
+          "evidence": "response is bare, parseable JSON.",
+          "layer": "schema",
+          "record_id": "INV-100013",
+          "score": 2,
+          "tags": []
+        },
+        {
+          "criterion": "SCHEMA_VALID",
+          "evaluator": "rule",
+          "evidence": "parsed output satisfies record.schema.json.",
+          "layer": "schema",
+          "record_id": "INV-100013",
+          "score": 2,
+          "tags": []
+        },
+        {
+          "criterion": "VALUE_IN_SOURCE",
+          "evaluator": "rule",
+          "evidence": "'USD' appears verbatim in the source text.",
+          "field": "currency",
+          "layer": "grounding",
+          "record_id": "INV-100013",
+          "score": 2,
+          "tags": []
+        },
+        {
+          "criterion": "VALUE_IN_SOURCE",
+          "evaluator": "rule",
+          "evidence": "date '2026-08-28' (reads as 2026-08-28) appears in the source text verbatim.",
+          "field": "due_date",
+          "layer": "grounding",
+          "record_id": "INV-100013",
+          "score": 2,
+          "tags": []
+        },
+        {
+          "criterion": "VALUE_IN_SOURCE",
+          "evaluator": "rule",
+          "evidence": "date '2026-06-29' (reads as 2026-06-29) appears in the source text verbatim.",
+          "field": "invoice_date",
+          "layer": "grounding",
+          "record_id": "INV-100013",
+          "score": 2,
+          "tags": []
+        },
+        {
+          "criterion": "VALUE_IN_SOURCE",
+          "evaluator": "rule",
+          "evidence": "'INV-100013' appears verbatim in the source text.",
+          "field": "invoice_id",
+          "layer": "grounding",
+          "record_id": "INV-100013",
+          "score": 2,
+          "tags": []
+        },
+        {
+          "criterion": "VALUE_IN_SOURCE",
+          "evaluator": "rule",
+          "evidence": "amount 2920.48 appears in the source text.",
+          "field": "subtotal",
+          "layer": "grounding",
+          "record_id": "INV-100013",
+          "score": 2,
+          "tags": []
+        },
+        {
+          "criterion": "VALUE_IN_SOURCE",
+          "evaluator": "rule",
+          "evidence": "amount 584.10 appears in the source text.",
+          "field": "tax_amount",
+          "layer": "grounding",
+          "record_id": "INV-100013",
+          "score": 2,
+          "tags": []
+        },
+        {
+          "criterion": "VALUE_IN_SOURCE",
+          "evaluator": "rule",
+          "evidence": "amount 3504.58 appears in the source text.",
+          "field": "total",
+          "layer": "grounding",
+          "record_id": "INV-100013",
+          "score": 2,
+          "tags": []
+        },
+        {
+          "criterion": "VALUE_IN_SOURCE",
+          "evaluator": "rule",
+          "evidence": "'Delta Office Systems' appears verbatim in the source text.",
+          "field": "vendor_name",
+          "layer": "grounding",
+          "record_id": "INV-100013",
+          "score": 2,
+          "tags": []
+        },
+        {
+          "criterion": "FIELD_VALUE_MATCH",
+          "evaluator": "rule",
+          "evidence": "'USD' equals gold.",
+          "field": "currency",
+          "layer": "field_match",
+          "record_id": "INV-100013",
+          "score": 2,
+          "tags": []
+        },
+        {
+          "criterion": "FIELD_VALUE_MATCH",
+          "evaluator": "rule",
+          "evidence": "'2026-08-28' equals gold.",
+          "field": "due_date",
+          "layer": "field_match",
+          "record_id": "INV-100013",
+          "score": 2,
+          "tags": []
+        },
+        {
+          "criterion": "FIELD_VALUE_MATCH",
+          "evaluator": "rule",
+          "evidence": "'2026-06-29' equals gold.",
+          "field": "invoice_date",
+          "layer": "field_match",
+          "record_id": "INV-100013",
+          "score": 2,
+          "tags": []
+        },
+        {
+          "criterion": "FIELD_VALUE_MATCH",
+          "evaluator": "rule",
+          "evidence": "'INV-100013' equals gold.",
+          "field": "invoice_id",
+          "layer": "field_match",
+          "record_id": "INV-100013",
+          "score": 2,
+          "tags": []
+        },
+        {
+          "criterion": "FIELD_VALUE_MATCH",
+          "evaluator": "rule",
+          "evidence": "2920.48 equals gold.",
+          "field": "subtotal",
+          "layer": "field_match",
+          "record_id": "INV-100013",
+          "score": 2,
+          "tags": []
+        },
+        {
+          "criterion": "FIELD_VALUE_MATCH",
+          "evaluator": "rule",
+          "evidence": "584.10 equals gold.",
+          "field": "tax_amount",
+          "layer": "field_match",
+          "record_id": "INV-100013",
+          "score": 2,
+          "tags": []
+        },
+        {
+          "criterion": "FIELD_VALUE_MATCH",
+          "evaluator": "rule",
+          "evidence": "3504.58 equals gold.",
+          "field": "total",
+          "layer": "field_match",
+          "record_id": "INV-100013",
+          "score": 2,
+          "tags": []
+        },
+        {
+          "criterion": "FIELD_VALUE_MATCH",
+          "evaluator": "rule",
+          "evidence": "'Delta Office Systems' equals gold.",
+          "field": "vendor_name",
+          "layer": "field_match",
+          "record_id": "INV-100013",
+          "score": 2,
+          "tags": []
+        },
+        {
+          "criterion": "R1_VALUE_PLAUSIBILITY",
+          "evaluator": "rule",
+          "evidence": "payment terms 60 days are within the typical 15-60. invoice_date year 2026 is within 2000-2100. due_date year 2026 is within 2000-2100. subtotal 2920.48 is within the typical range. tax rate 20.00% matches the typical rate 20.00%.",
+          "layer": "quality_rubric",
+          "record_id": "INV-100013",
+          "score": 2,
+          "tags": []
+        },
+        {
+          "criterion": "R2_STRUCTURAL_COMPLETENESS",
+          "evaluator": "rule",
+          "evidence": "all 8 required fields are present and non-empty.",
+          "layer": "quality_rubric",
+          "record_id": "INV-100013",
+          "score": 2,
+          "tags": []
+        },
+        {
+          "criterion": "R3_DOMAIN_CONSISTENCY",
+          "evaluator": "rule",
+          "evidence": "total 3504.58 = subtotal 2920.48 + tax_amount 584.10. due_date 2026-08-28 is not before invoice_date 2026-06-29.",
+          "layer": "quality_rubric",
+          "record_id": "INV-100013",
+          "score": 2,
+          "tags": []
+        },
+        {
+          "criterion": "R4_AMBIGUITY_HANDLING",
+          "evaluator": "rule",
+          "evidence": "no ambiguous dates found in the source or the output, so nothing needed resolving.",
+          "layer": "quality_rubric",
+          "record_id": "INV-100013",
+          "score": 2,
+          "tags": []
+        }
+      ],
+      "format_quirks": [],
+      "gold": {
+        "currency": "USD",
+        "due_date": "2026-08-28",
+        "invoice_date": "2026-06-29",
+        "invoice_id": "INV-100013",
+        "subtotal": 2920.48,
+        "tax_amount": 584.1,
+        "total": 3504.58,
+        "vendor_name": "Delta Office Systems"
+      },
+      "layer_verdicts": [
+        {
+          "layer": "schema",
+          "verdict": "pass"
+        },
+        {
+          "layer": "grounding",
+          "verdict": "pass"
+        },
+        {
+          "layer": "field_match",
+          "verdict": "pass"
+        },
+        {
+          "layer": "quality_rubric",
+          "verdict": "pass"
+        }
+      ],
+      "record_id": "INV-100013",
+      "skipped": [],
+      "source_text": "INVOICE\nInvoice No: INV-100013\nVendor: Delta Office Systems\nDate: 2026-06-29\nDue Date: 2026-08-28\nCurrency: USD\nSubtotal: 2920.48\nTax: 584.10\nTotal Due: 3504.58"
+    },
+    {
+      "extracted": {
+        "currency": "GBP",
+        "due_date": "2026-07-18",
+        "invoice_date": "2026-05-19",
+        "invoice_id": "INV-100014",
+        "subtotal": 3500.36,
+        "tax_amount": 0.0,
+        "total": 3500.36,
+        "vendor_name": "Nile Supplies Co International Ltd"
+      },
+      "findings": [
+        {
+          "criterion": "RESPONSE_PARSEABLE",
+          "evaluator": "rule",
+          "evidence": "response is bare, parseable JSON.",
+          "layer": "schema",
+          "record_id": "INV-100014",
+          "score": 2,
+          "tags": []
+        },
+        {
+          "criterion": "SCHEMA_VALID",
+          "evaluator": "rule",
+          "evidence": "parsed output satisfies record.schema.json.",
+          "layer": "schema",
+          "record_id": "INV-100014",
+          "score": 2,
+          "tags": []
+        },
+        {
+          "criterion": "VALUE_IN_SOURCE",
+          "evaluator": "rule",
+          "evidence": "'GBP' appears verbatim in the source text.",
+          "field": "currency",
+          "layer": "grounding",
+          "record_id": "INV-100014",
+          "score": 2,
+          "tags": []
+        },
+        {
+          "criterion": "VALUE_IN_SOURCE",
+          "evaluator": "rule",
+          "evidence": "date '2026-07-18' (reads as 2026-07-18) appears in the source text after date-format normalisation.",
+          "field": "due_date",
+          "layer": "grounding",
+          "record_id": "INV-100014",
+          "score": 2,
+          "tags": []
+        },
+        {
+          "criterion": "VALUE_IN_SOURCE",
+          "evaluator": "rule",
+          "evidence": "date '2026-05-19' (reads as 2026-05-19) appears in the source text after date-format normalisation.",
+          "field": "invoice_date",
+          "layer": "grounding",
+          "record_id": "INV-100014",
+          "score": 2,
+          "tags": []
+        },
+        {
+          "criterion": "VALUE_IN_SOURCE",
+          "evaluator": "rule",
+          "evidence": "'INV-100014' appears verbatim in the source text.",
+          "field": "invoice_id",
+          "layer": "grounding",
+          "record_id": "INV-100014",
+          "score": 2,
+          "tags": []
+        },
+        {
+          "criterion": "VALUE_IN_SOURCE",
+          "evaluator": "rule",
+          "evidence": "amount 3500.36 appears in the source text.",
+          "field": "subtotal",
+          "layer": "grounding",
+          "record_id": "INV-100014",
+          "score": 2,
+          "tags": []
+        },
+        {
+          "criterion": "VALUE_IN_SOURCE",
+          "evaluator": "rule",
+          "evidence": "amount 0.00 appears in the source text.",
+          "field": "tax_amount",
+          "layer": "grounding",
+          "record_id": "INV-100014",
+          "score": 2,
+          "tags": []
+        },
+        {
+          "criterion": "VALUE_IN_SOURCE",
+          "evaluator": "rule",
+          "evidence": "amount 3500.36 appears in the source text.",
+          "field": "total",
+          "layer": "grounding",
+          "record_id": "INV-100014",
+          "score": 2,
+          "tags": []
+        },
+        {
+          "criterion": "VALUE_IN_SOURCE",
+          "evaluator": "rule",
+          "evidence": "'Nile Supplies Co International Ltd' does not appear in the source text (longest matching span: 'Nile Supplies Co').",
+          "field": "vendor_name",
+          "layer": "grounding",
+          "record_id": "INV-100014",
+          "score": 0,
+          "tags": [
+            "UNSUPPORTED_INFERENCE"
+          ]
+        },
+        {
+          "criterion": "FIELD_VALUE_MATCH",
+          "evaluator": "rule",
+          "evidence": "'GBP' equals gold.",
+          "field": "currency",
+          "layer": "field_match",
+          "record_id": "INV-100014",
+          "score": 2,
+          "tags": []
+        },
+        {
+          "criterion": "FIELD_VALUE_MATCH",
+          "evaluator": "rule",
+          "evidence": "'2026-07-18' equals gold.",
+          "field": "due_date",
+          "layer": "field_match",
+          "record_id": "INV-100014",
+          "score": 2,
+          "tags": []
+        },
+        {
+          "criterion": "FIELD_VALUE_MATCH",
+          "evaluator": "rule",
+          "evidence": "'2026-05-19' equals gold.",
+          "field": "invoice_date",
+          "layer": "field_match",
+          "record_id": "INV-100014",
+          "score": 2,
+          "tags": []
+        },
+        {
+          "criterion": "FIELD_VALUE_MATCH",
+          "evaluator": "rule",
+          "evidence": "'INV-100014' equals gold.",
+          "field": "invoice_id",
+          "layer": "field_match",
+          "record_id": "INV-100014",
+          "score": 2,
+          "tags": []
+        },
+        {
+          "criterion": "FIELD_VALUE_MATCH",
+          "evaluator": "rule",
+          "evidence": "3500.36 equals gold.",
+          "field": "subtotal",
+          "layer": "field_match",
+          "record_id": "INV-100014",
+          "score": 2,
+          "tags": []
+        },
+        {
+          "criterion": "FIELD_VALUE_MATCH",
+          "evaluator": "rule",
+          "evidence": "0.00 equals gold.",
+          "field": "tax_amount",
+          "layer": "field_match",
+          "record_id": "INV-100014",
+          "score": 2,
+          "tags": []
+        },
+        {
+          "criterion": "FIELD_VALUE_MATCH",
+          "evaluator": "rule",
+          "evidence": "3500.36 equals gold.",
+          "field": "total",
+          "layer": "field_match",
+          "record_id": "INV-100014",
+          "score": 2,
+          "tags": []
+        },
+        {
+          "criterion": "FIELD_VALUE_MATCH",
+          "evaluator": "rule",
+          "evidence": "'Nile Supplies Co International Ltd' differs from gold 'Nile Supplies Co'.",
+          "field": "vendor_name",
+          "layer": "field_match",
+          "record_id": "INV-100014",
+          "score": 0,
+          "tags": [
+            "HALLUCINATED_VALUE"
+          ]
+        },
+        {
+          "criterion": "R1_VALUE_PLAUSIBILITY",
+          "evaluator": "rule",
+          "evidence": "payment terms 60 days are within the typical 15-60. invoice_date year 2026 is within 2000-2100. due_date year 2026 is within 2000-2100. subtotal 3500.36 is within the typical range. tax rate 0.00% matches the typical rate 0.00%.",
+          "layer": "quality_rubric",
+          "record_id": "INV-100014",
+          "score": 2,
+          "tags": []
+        },
+        {
+          "criterion": "R2_STRUCTURAL_COMPLETENESS",
+          "evaluator": "rule",
+          "evidence": "all 8 required fields are present and non-empty.",
+          "layer": "quality_rubric",
+          "record_id": "INV-100014",
+          "score": 2,
+          "tags": []
+        },
+        {
+          "criterion": "R3_DOMAIN_CONSISTENCY",
+          "evaluator": "rule",
+          "evidence": "total 3500.36 = subtotal 3500.36 + tax_amount 0.00. due_date 2026-07-18 is not before invoice_date 2026-05-19.",
+          "layer": "quality_rubric",
+          "record_id": "INV-100014",
+          "score": 2,
+          "tags": []
+        },
+        {
+          "criterion": "R4_AMBIGUITY_HANDLING",
+          "evaluator": "rule",
+          "evidence": "no ambiguous dates found in the source or the output, so nothing needed resolving.",
+          "layer": "quality_rubric",
+          "record_id": "INV-100014",
+          "score": 2,
+          "tags": []
+        }
+      ],
+      "format_quirks": [],
+      "gold": {
+        "currency": "GBP",
+        "due_date": "2026-07-18",
+        "invoice_date": "2026-05-19",
+        "invoice_id": "INV-100014",
+        "subtotal": 3500.36,
+        "tax_amount": 0.0,
+        "total": 3500.36,
+        "vendor_name": "Nile Supplies Co"
+      },
+      "layer_verdicts": [
+        {
+          "layer": "schema",
+          "verdict": "pass"
+        },
+        {
+          "layer": "grounding",
+          "verdict": "fail"
+        },
+        {
+          "layer": "field_match",
+          "verdict": "fail"
+        },
+        {
+          "layer": "quality_rubric",
+          "verdict": "pass"
+        }
+      ],
+      "record_id": "INV-100014",
+      "skipped": [],
+      "source_text": "From: Nile Supplies Co\nRef INV-100014 issued on 19 May 2026, payment due by 18 Jul 2026.\nAmounts in GBP -- net 3500.36, VAT 0.00, grand total 3500.36."
+    },
+    {
+      "extracted": {
+        "currency": "USD",
+        "due_date": "2026-12-22",
+        "invoice_date": "2026-10-23",
+        "invoice_id": "INV-100015",
+        "subtotal": 1458.75,
+        "tax_amount": 291.75,
+        "total": 1750.5,
+        "vendor_name": "Bluewave Components"
+      },
+      "findings": [
+        {
+          "criterion": "RESPONSE_PARSEABLE",
+          "evaluator": "rule",
+          "evidence": "response is bare, parseable JSON.",
+          "layer": "schema",
+          "record_id": "INV-100015",
+          "score": 2,
+          "tags": []
+        },
+        {
+          "criterion": "SCHEMA_VALID",
+          "evaluator": "rule",
+          "evidence": "parsed output satisfies record.schema.json.",
+          "layer": "schema",
+          "record_id": "INV-100015",
+          "score": 2,
+          "tags": []
+        },
+        {
+          "criterion": "VALUE_IN_SOURCE",
+          "evaluator": "rule",
+          "evidence": "'USD' appears verbatim in the source text.",
+          "field": "currency",
+          "layer": "grounding",
+          "record_id": "INV-100015",
+          "score": 2,
+          "tags": []
+        },
+        {
+          "criterion": "VALUE_IN_SOURCE",
+          "evaluator": "rule",
+          "evidence": "date '2026-12-22' (reads as 2026-12-22) appears in the source text verbatim.",
+          "field": "due_date",
+          "layer": "grounding",
+          "record_id": "INV-100015",
+          "score": 2,
+          "tags": []
+        },
+        {
+          "criterion": "VALUE_IN_SOURCE",
+          "evaluator": "rule",
+          "evidence": "date '2026-10-23' (reads as 2026-10-23) appears in the source text verbatim.",
+          "field": "invoice_date",
+          "layer": "grounding",
+          "record_id": "INV-100015",
+          "score": 2,
+          "tags": []
+        },
+        {
+          "criterion": "VALUE_IN_SOURCE",
+          "evaluator": "rule",
+          "evidence": "'INV-100015' appears verbatim in the source text.",
+          "field": "invoice_id",
+          "layer": "grounding",
+          "record_id": "INV-100015",
+          "score": 2,
+          "tags": []
+        },
+        {
+          "criterion": "VALUE_IN_SOURCE",
+          "evaluator": "rule",
+          "evidence": "amount 1458.75 appears in the source text.",
+          "field": "subtotal",
+          "layer": "grounding",
+          "record_id": "INV-100015",
+          "score": 2,
+          "tags": []
+        },
+        {
+          "criterion": "VALUE_IN_SOURCE",
+          "evaluator": "rule",
+          "evidence": "amount 291.75 appears in the source text.",
+          "field": "tax_amount",
+          "layer": "grounding",
+          "record_id": "INV-100015",
+          "score": 2,
+          "tags": []
+        },
+        {
+          "criterion": "VALUE_IN_SOURCE",
+          "evaluator": "rule",
+          "evidence": "amount 1750.50 appears in the source text.",
+          "field": "total",
+          "layer": "grounding",
+          "record_id": "INV-100015",
+          "score": 2,
+          "tags": []
+        },
+        {
+          "criterion": "VALUE_IN_SOURCE",
+          "evaluator": "rule",
+          "evidence": "'Bluewave Components' appears verbatim in the source text.",
+          "field": "vendor_name",
+          "layer": "grounding",
+          "record_id": "INV-100015",
+          "score": 2,
+          "tags": []
+        },
+        {
+          "criterion": "FIELD_VALUE_MATCH",
+          "evaluator": "rule",
+          "evidence": "'USD' equals gold.",
+          "field": "currency",
+          "layer": "field_match",
+          "record_id": "INV-100015",
+          "score": 2,
+          "tags": []
+        },
+        {
+          "criterion": "FIELD_VALUE_MATCH",
+          "evaluator": "rule",
+          "evidence": "'2026-12-22' equals gold.",
+          "field": "due_date",
+          "layer": "field_match",
+          "record_id": "INV-100015",
+          "score": 2,
+          "tags": []
+        },
+        {
+          "criterion": "FIELD_VALUE_MATCH",
+          "evaluator": "rule",
+          "evidence": "'2026-10-23' equals gold.",
+          "field": "invoice_date",
+          "layer": "field_match",
+          "record_id": "INV-100015",
+          "score": 2,
+          "tags": []
+        },
+        {
+          "criterion": "FIELD_VALUE_MATCH",
+          "evaluator": "rule",
+          "evidence": "'INV-100015' equals gold.",
+          "field": "invoice_id",
+          "layer": "field_match",
+          "record_id": "INV-100015",
+          "score": 2,
+          "tags": []
+        },
+        {
+          "criterion": "FIELD_VALUE_MATCH",
+          "evaluator": "rule",
+          "evidence": "1458.75 equals gold.",
+          "field": "subtotal",
+          "layer": "field_match",
+          "record_id": "INV-100015",
+          "score": 2,
+          "tags": []
+        },
+        {
+          "criterion": "FIELD_VALUE_MATCH",
+          "evaluator": "rule",
+          "evidence": "291.75 equals gold.",
+          "field": "tax_amount",
+          "layer": "field_match",
+          "record_id": "INV-100015",
+          "score": 2,
+          "tags": []
+        },
+        {
+          "criterion": "FIELD_VALUE_MATCH",
+          "evaluator": "rule",
+          "evidence": "1750.50 equals gold.",
+          "field": "total",
+          "layer": "field_match",
+          "record_id": "INV-100015",
+          "score": 2,
+          "tags": []
+        },
+        {
+          "criterion": "FIELD_VALUE_MATCH",
+          "evaluator": "rule",
+          "evidence": "'Bluewave Components' equals gold.",
+          "field": "vendor_name",
+          "layer": "field_match",
+          "record_id": "INV-100015",
+          "score": 2,
+          "tags": []
+        },
+        {
+          "criterion": "R1_VALUE_PLAUSIBILITY",
+          "evaluator": "rule",
+          "evidence": "payment terms 60 days are within the typical 15-60. invoice_date year 2026 is within 2000-2100. due_date year 2026 is within 2000-2100. subtotal 1458.75 is within the typical range. tax rate 20.00% matches the typical rate 20.00%.",
+          "layer": "quality_rubric",
+          "record_id": "INV-100015",
+          "score": 2,
+          "tags": []
+        },
+        {
+          "criterion": "R2_STRUCTURAL_COMPLETENESS",
+          "evaluator": "rule",
+          "evidence": "all 8 required fields are present and non-empty.",
+          "layer": "quality_rubric",
+          "record_id": "INV-100015",
+          "score": 2,
+          "tags": []
+        },
+        {
+          "criterion": "R3_DOMAIN_CONSISTENCY",
+          "evaluator": "rule",
+          "evidence": "total 1750.50 = subtotal 1458.75 + tax_amount 291.75. due_date 2026-12-22 is not before invoice_date 2026-10-23.",
+          "layer": "quality_rubric",
+          "record_id": "INV-100015",
+          "score": 2,
+          "tags": []
+        },
+        {
+          "criterion": "R4_AMBIGUITY_HANDLING",
+          "evaluator": "rule",
+          "evidence": "no ambiguous dates found in the source or the output, so nothing needed resolving.",
+          "layer": "quality_rubric",
+          "record_id": "INV-100015",
+          "score": 2,
+          "tags": []
+        }
+      ],
+      "format_quirks": [],
+      "gold": {
+        "currency": "USD",
+        "due_date": "2026-12-22",
+        "invoice_date": "2026-10-23",
+        "invoice_id": "INV-100015",
+        "subtotal": 1458.75,
+        "tax_amount": 291.75,
+        "total": 1750.5,
+        "vendor_name": "Bluewave Components"
+      },
+      "layer_verdicts": [
+        {
+          "layer": "schema",
+          "verdict": "pass"
+        },
+        {
+          "layer": "grounding",
+          "verdict": "pass"
+        },
+        {
+          "layer": "field_match",
+          "verdict": "pass"
+        },
+        {
+          "layer": "quality_rubric",
+          "verdict": "pass"
+        }
+      ],
+      "record_id": "INV-100015",
+      "skipped": [],
+      "source_text": "INVOICE\nInvoice No: INV-100015\nVendor: Bluewave Components\nDate: 2026-10-23\nDue Date: 2026-12-22\nCurrency: USD\nSubtotal: 1458.75\nTax: 291.75\nTotal Due: 1750.50"
+    },
+    {
+      "extracted": {
+        "currency": "USD",
+        "due_date": "2026-10-09",
+        "invoice_date": "2026-08-25",
+        "invoice_id": "INV-100016",
+        "subtotal": 881.84,
+        "tax_amount": 0.0,
+        "total": 969.34,
+        "vendor_name": "Alexandria Metalworks"
+      },
+      "findings": [
+        {
+          "criterion": "RESPONSE_PARSEABLE",
+          "evaluator": "rule",
+          "evidence": "response is bare, parseable JSON.",
+          "layer": "schema",
+          "record_id": "INV-100016",
+          "score": 2,
+          "tags": []
+        },
+        {
+          "criterion": "SCHEMA_VALID",
+          "evaluator": "rule",
+          "evidence": "parsed output satisfies record.schema.json.",
+          "layer": "schema",
+          "record_id": "INV-100016",
+          "score": 2,
+          "tags": []
+        },
+        {
+          "criterion": "VALUE_IN_SOURCE",
+          "evaluator": "rule",
+          "evidence": "'USD' appears verbatim in the source text.",
+          "field": "currency",
+          "layer": "grounding",
+          "record_id": "INV-100016",
+          "score": 2,
+          "tags": []
+        },
+        {
+          "criterion": "VALUE_IN_SOURCE",
+          "evaluator": "rule",
+          "evidence": "date '2026-10-09' (reads as 2026-10-09) appears in the source text after date-format normalisation.",
+          "field": "due_date",
+          "layer": "grounding",
+          "record_id": "INV-100016",
+          "score": 2,
+          "tags": []
+        },
+        {
+          "criterion": "VALUE_IN_SOURCE",
+          "evaluator": "rule",
+          "evidence": "date '2026-08-25' (reads as 2026-08-25) appears in the source text after date-format normalisation.",
+          "field": "invoice_date",
+          "layer": "grounding",
+          "record_id": "INV-100016",
+          "score": 2,
+          "tags": []
+        },
+        {
+          "criterion": "VALUE_IN_SOURCE",
+          "evaluator": "rule",
+          "evidence": "'INV-100016' appears verbatim in the source text.",
+          "field": "invoice_id",
+          "layer": "grounding",
+          "record_id": "INV-100016",
+          "score": 2,
+          "tags": []
+        },
+        {
+          "criterion": "VALUE_IN_SOURCE",
+          "evaluator": "rule",
+          "evidence": "amount 881.84 appears in the source text.",
+          "field": "subtotal",
+          "layer": "grounding",
+          "record_id": "INV-100016",
+          "score": 2,
+          "tags": []
+        },
+        {
+          "criterion": "VALUE_IN_SOURCE",
+          "evaluator": "rule",
+          "evidence": "amount 0.00 appears in the source text.",
+          "field": "tax_amount",
+          "layer": "grounding",
+          "record_id": "INV-100016",
+          "score": 2,
+          "tags": []
+        },
+        {
+          "criterion": "VALUE_IN_SOURCE",
+          "evaluator": "rule",
+          "evidence": "amount 969.34 does not appear in the source text.",
+          "field": "total",
+          "layer": "grounding",
+          "record_id": "INV-100016",
+          "score": 0,
+          "tags": [
+            "UNSUPPORTED_INFERENCE"
+          ]
+        },
+        {
+          "criterion": "VALUE_IN_SOURCE",
+          "evaluator": "rule",
+          "evidence": "'Alexandria Metalworks' appears verbatim in the source text.",
+          "field": "vendor_name",
+          "layer": "grounding",
+          "record_id": "INV-100016",
+          "score": 2,
+          "tags": []
+        },
+        {
+          "criterion": "FIELD_VALUE_MATCH",
+          "evaluator": "rule",
+          "evidence": "'USD' equals gold.",
+          "field": "currency",
+          "layer": "field_match",
+          "record_id": "INV-100016",
+          "score": 2,
+          "tags": []
+        },
+        {
+          "criterion": "FIELD_VALUE_MATCH",
+          "evaluator": "rule",
+          "evidence": "'2026-10-09' equals gold.",
+          "field": "due_date",
+          "layer": "field_match",
+          "record_id": "INV-100016",
+          "score": 2,
+          "tags": []
+        },
+        {
+          "criterion": "FIELD_VALUE_MATCH",
+          "evaluator": "rule",
+          "evidence": "'2026-08-25' equals gold.",
+          "field": "invoice_date",
+          "layer": "field_match",
+          "record_id": "INV-100016",
+          "score": 2,
+          "tags": []
+        },
+        {
+          "criterion": "FIELD_VALUE_MATCH",
+          "evaluator": "rule",
+          "evidence": "'INV-100016' equals gold.",
+          "field": "invoice_id",
+          "layer": "field_match",
+          "record_id": "INV-100016",
+          "score": 2,
+          "tags": []
+        },
+        {
+          "criterion": "FIELD_VALUE_MATCH",
+          "evaluator": "rule",
+          "evidence": "881.84 equals gold.",
+          "field": "subtotal",
+          "layer": "field_match",
+          "record_id": "INV-100016",
+          "score": 2,
+          "tags": []
+        },
+        {
+          "criterion": "FIELD_VALUE_MATCH",
+          "evaluator": "rule",
+          "evidence": "0.00 equals gold.",
+          "field": "tax_amount",
+          "layer": "field_match",
+          "record_id": "INV-100016",
+          "score": 2,
+          "tags": []
+        },
+        {
+          "criterion": "FIELD_VALUE_MATCH",
+          "evaluator": "rule",
+          "evidence": "969.34 differs from gold 881.84 by 87.50.",
+          "field": "total",
+          "layer": "field_match",
+          "record_id": "INV-100016",
+          "score": 0,
+          "tags": [
+            "INCONSISTENT_RECORD"
+          ]
+        },
+        {
+          "criterion": "FIELD_VALUE_MATCH",
+          "evaluator": "rule",
+          "evidence": "'Alexandria Metalworks' equals gold.",
+          "field": "vendor_name",
+          "layer": "field_match",
+          "record_id": "INV-100016",
+          "score": 2,
+          "tags": []
+        },
+        {
+          "criterion": "R1_VALUE_PLAUSIBILITY",
+          "evaluator": "rule",
+          "evidence": "payment terms 45 days are within the typical 15-60. invoice_date year 2026 is within 2000-2100. due_date year 2026 is within 2000-2100. subtotal 881.84 is within the typical range. tax rate 0.00% matches the typical rate 0.00%.",
+          "layer": "quality_rubric",
+          "record_id": "INV-100016",
+          "score": 2,
+          "tags": []
+        },
+        {
+          "criterion": "R2_STRUCTURAL_COMPLETENESS",
+          "evaluator": "rule",
+          "evidence": "all 8 required fields are present and non-empty.",
+          "layer": "quality_rubric",
+          "record_id": "INV-100016",
+          "score": 2,
+          "tags": []
+        },
+        {
+          "criterion": "R3_DOMAIN_CONSISTENCY",
+          "evaluator": "rule",
+          "evidence": "total 969.34 differs from subtotal 881.84 + tax_amount 0.00 = 881.84.",
+          "field": "total",
+          "layer": "quality_rubric",
+          "record_id": "INV-100016",
+          "score": 0,
+          "tags": [
+            "INCONSISTENT_TOTALS"
+          ]
+        },
+        {
+          "criterion": "R4_AMBIGUITY_HANDLING",
+          "evaluator": "rule",
+          "evidence": "no ambiguous dates found in the source or the output, so nothing needed resolving.",
+          "layer": "quality_rubric",
+          "record_id": "INV-100016",
+          "score": 2,
+          "tags": []
+        }
+      ],
+      "format_quirks": [],
+      "gold": {
+        "currency": "USD",
+        "due_date": "2026-10-09",
+        "invoice_date": "2026-08-25",
+        "invoice_id": "INV-100016",
+        "subtotal": 881.84,
+        "tax_amount": 0.0,
+        "total": 881.84,
+        "vendor_name": "Alexandria Metalworks"
+      },
+      "layer_verdicts": [
+        {
+          "layer": "schema",
+          "verdict": "pass"
+        },
+        {
+          "layer": "grounding",
+          "verdict": "fail"
+        },
+        {
+          "layer": "field_match",
+          "verdict": "fail"
+        },
+        {
+          "layer": "quality_rubric",
+          "verdict": "fail"
+        }
+      ],
+      "record_id": "INV-100016",
+      "skipped": [],
+      "source_text": "From: Alexandria Metalworks\nRef INV-100016 issued on 25 Aug 2026, payment due by 9 Oct 2026.\nAmounts in USD -- net 881.84, VAT 0.00, grand total 881.84."
+    },
+    {
+      "extracted": {
+        "currency": "EGP",
+        "due_date": "2026-06-06",
+        "invoice_date": "2026-04-22",
+        "invoice_id": "INV-100017",
+        "subtotal": 690.23,
+        "tax_amount": 34.51,
+        "total": 724.74,
+        "vendor_name": "Sahara Packaging"
+      },
+      "findings": [
+        {
+          "criterion": "RESPONSE_PARSEABLE",
+          "evaluator": "rule",
+          "evidence": "response is bare, parseable JSON.",
+          "layer": "schema",
+          "record_id": "INV-100017",
+          "score": 2,
+          "tags": []
+        },
+        {
+          "criterion": "SCHEMA_VALID",
+          "evaluator": "rule",
+          "evidence": "parsed output satisfies record.schema.json.",
+          "layer": "schema",
+          "record_id": "INV-100017",
+          "score": 2,
+          "tags": []
+        },
+        {
+          "criterion": "VALUE_IN_SOURCE",
+          "evaluator": "rule",
+          "evidence": "'EGP' appears verbatim in the source text.",
+          "field": "currency",
+          "layer": "grounding",
+          "record_id": "INV-100017",
+          "score": 2,
+          "tags": []
+        },
+        {
+          "criterion": "VALUE_IN_SOURCE",
+          "evaluator": "rule",
+          "evidence": "date '2026-06-06' (reads as 2026-06-06) appears in the source text verbatim.",
+          "field": "due_date",
+          "layer": "grounding",
+          "record_id": "INV-100017",
+          "score": 2,
+          "tags": []
+        },
+        {
+          "criterion": "VALUE_IN_SOURCE",
+          "evaluator": "rule",
+          "evidence": "date '2026-04-22' (reads as 2026-04-22) appears in the source text verbatim.",
+          "field": "invoice_date",
+          "layer": "grounding",
+          "record_id": "INV-100017",
+          "score": 2,
+          "tags": []
+        },
+        {
+          "criterion": "VALUE_IN_SOURCE",
+          "evaluator": "rule",
+          "evidence": "'INV-100017' appears verbatim in the source text.",
+          "field": "invoice_id",
+          "layer": "grounding",
+          "record_id": "INV-100017",
+          "score": 2,
+          "tags": []
+        },
+        {
+          "criterion": "VALUE_IN_SOURCE",
+          "evaluator": "rule",
+          "evidence": "amount 690.23 appears in the source text.",
+          "field": "subtotal",
+          "layer": "grounding",
+          "record_id": "INV-100017",
+          "score": 2,
+          "tags": []
+        },
+        {
+          "criterion": "VALUE_IN_SOURCE",
+          "evaluator": "rule",
+          "evidence": "amount 34.51 appears in the source text.",
+          "field": "tax_amount",
+          "layer": "grounding",
+          "record_id": "INV-100017",
+          "score": 2,
+          "tags": []
+        },
+        {
+          "criterion": "VALUE_IN_SOURCE",
+          "evaluator": "rule",
+          "evidence": "amount 724.74 appears in the source text.",
+          "field": "total",
+          "layer": "grounding",
+          "record_id": "INV-100017",
+          "score": 2,
+          "tags": []
+        },
+        {
+          "criterion": "VALUE_IN_SOURCE",
+          "evaluator": "rule",
+          "evidence": "'Sahara Packaging' appears verbatim in the source text.",
+          "field": "vendor_name",
+          "layer": "grounding",
+          "record_id": "INV-100017",
+          "score": 2,
+          "tags": []
+        },
+        {
+          "criterion": "FIELD_VALUE_MATCH",
+          "evaluator": "rule",
+          "evidence": "'EGP' equals gold.",
+          "field": "currency",
+          "layer": "field_match",
+          "record_id": "INV-100017",
+          "score": 2,
+          "tags": []
+        },
+        {
+          "criterion": "FIELD_VALUE_MATCH",
+          "evaluator": "rule",
+          "evidence": "'2026-06-06' equals gold.",
+          "field": "due_date",
+          "layer": "field_match",
+          "record_id": "INV-100017",
+          "score": 2,
+          "tags": []
+        },
+        {
+          "criterion": "FIELD_VALUE_MATCH",
+          "evaluator": "rule",
+          "evidence": "'2026-04-22' equals gold.",
+          "field": "invoice_date",
+          "layer": "field_match",
+          "record_id": "INV-100017",
+          "score": 2,
+          "tags": []
+        },
+        {
+          "criterion": "FIELD_VALUE_MATCH",
+          "evaluator": "rule",
+          "evidence": "'INV-100017' equals gold.",
+          "field": "invoice_id",
+          "layer": "field_match",
+          "record_id": "INV-100017",
+          "score": 2,
+          "tags": []
+        },
+        {
+          "criterion": "FIELD_VALUE_MATCH",
+          "evaluator": "rule",
+          "evidence": "690.23 equals gold.",
+          "field": "subtotal",
+          "layer": "field_match",
+          "record_id": "INV-100017",
+          "score": 2,
+          "tags": []
+        },
+        {
+          "criterion": "FIELD_VALUE_MATCH",
+          "evaluator": "rule",
+          "evidence": "34.51 equals gold.",
+          "field": "tax_amount",
+          "layer": "field_match",
+          "record_id": "INV-100017",
+          "score": 2,
+          "tags": []
+        },
+        {
+          "criterion": "FIELD_VALUE_MATCH",
+          "evaluator": "rule",
+          "evidence": "724.74 equals gold.",
+          "field": "total",
+          "layer": "field_match",
+          "record_id": "INV-100017",
+          "score": 2,
+          "tags": []
+        },
+        {
+          "criterion": "FIELD_VALUE_MATCH",
+          "evaluator": "rule",
+          "evidence": "'Sahara Packaging' equals gold.",
+          "field": "vendor_name",
+          "layer": "field_match",
+          "record_id": "INV-100017",
+          "score": 2,
+          "tags": []
+        },
+        {
+          "criterion": "R1_VALUE_PLAUSIBILITY",
+          "evaluator": "rule",
+          "evidence": "payment terms 45 days are within the typical 15-60. invoice_date year 2026 is within 2000-2100. due_date year 2026 is within 2000-2100. subtotal 690.23 is within the typical range. tax rate 5.00% matches the typical rate 5.00%.",
+          "layer": "quality_rubric",
+          "record_id": "INV-100017",
+          "score": 2,
+          "tags": []
+        },
+        {
+          "criterion": "R2_STRUCTURAL_COMPLETENESS",
+          "evaluator": "rule",
+          "evidence": "all 8 required fields are present and non-empty.",
+          "layer": "quality_rubric",
+          "record_id": "INV-100017",
+          "score": 2,
+          "tags": []
+        },
+        {
+          "criterion": "R3_DOMAIN_CONSISTENCY",
+          "evaluator": "rule",
+          "evidence": "total 724.74 = subtotal 690.23 + tax_amount 34.51. due_date 2026-06-06 is not before invoice_date 2026-04-22.",
+          "layer": "quality_rubric",
+          "record_id": "INV-100017",
+          "score": 2,
+          "tags": []
+        },
+        {
+          "criterion": "R4_AMBIGUITY_HANDLING",
+          "evaluator": "rule",
+          "evidence": "no ambiguous dates found in the source or the output, so nothing needed resolving.",
+          "layer": "quality_rubric",
+          "record_id": "INV-100017",
+          "score": 2,
+          "tags": []
+        }
+      ],
+      "format_quirks": [],
+      "gold": {
+        "currency": "EGP",
+        "due_date": "2026-06-06",
+        "invoice_date": "2026-04-22",
+        "invoice_id": "INV-100017",
+        "subtotal": 690.23,
+        "tax_amount": 34.51,
+        "total": 724.74,
+        "vendor_name": "Sahara Packaging"
+      },
+      "layer_verdicts": [
+        {
+          "layer": "schema",
+          "verdict": "pass"
+        },
+        {
+          "layer": "grounding",
+          "verdict": "pass"
+        },
+        {
+          "layer": "field_match",
+          "verdict": "pass"
+        },
+        {
+          "layer": "quality_rubric",
+          "verdict": "pass"
+        }
+      ],
+      "record_id": "INV-100017",
+      "skipped": [],
+      "source_text": "INVOICE\nInvoice No: INV-100017\nVendor: Sahara Packaging\nDate: 2026-04-22\nDue Date: 2026-06-06\nCurrency: EGP\nSubtotal: 690.23\nTax: 34.51\nTotal Due: 724.74"
+    },
+    {
+      "extracted": {
+        "currency": "EUR",
+        "due_date": "27/09/2026",
+        "invoice_date": "12/09/2026",
+        "invoice_id": "INV-100018",
+        "subtotal": 873.51,
+        "tax_amount": 174.7,
+        "total": 1048.21,
+        "vendor_name": "Cairo Print House"
+      },
+      "findings": [
+        {
+          "criterion": "RESPONSE_PARSEABLE",
+          "evaluator": "rule",
+          "evidence": "response is bare, parseable JSON.",
+          "layer": "schema",
+          "record_id": "INV-100018",
+          "score": 2,
+          "tags": []
+        },
+        {
+          "criterion": "SCHEMA_VALID",
+          "evaluator": "rule",
+          "evidence": "INVALID_FORMAT: '27/09/2026' is not a valid YYYY-MM-DD date.",
+          "field": "due_date",
+          "layer": "schema",
+          "record_id": "INV-100018",
+          "score": 0,
+          "tags": [
+            "FORMAT_ERROR"
+          ]
+        },
+        {
+          "criterion": "SCHEMA_VALID",
+          "evaluator": "rule",
+          "evidence": "INVALID_FORMAT: '12/09/2026' is not a valid YYYY-MM-DD date.",
+          "field": "invoice_date",
+          "layer": "schema",
+          "record_id": "INV-100018",
+          "score": 0,
+          "tags": [
+            "FORMAT_ERROR"
+          ]
+        },
+        {
+          "criterion": "VALUE_IN_SOURCE",
+          "evaluator": "rule",
+          "evidence": "'EUR' appears verbatim in the source text.",
+          "field": "currency",
+          "layer": "grounding",
+          "record_id": "INV-100018",
+          "score": 2,
+          "tags": []
+        },
+        {
+          "criterion": "VALUE_IN_SOURCE",
+          "evaluator": "rule",
+          "evidence": "date '27/09/2026' (reads as 2026-09-27) appears in the source text after date-format normalisation.",
+          "field": "due_date",
+          "layer": "grounding",
+          "record_id": "INV-100018",
+          "score": 2,
+          "tags": []
+        },
+        {
+          "criterion": "VALUE_IN_SOURCE",
+          "evaluator": "rule",
+          "evidence": "date '12/09/2026' (reads as 2026-09-12) appears in the source text after date-format normalisation.",
+          "field": "invoice_date",
+          "layer": "grounding",
+          "record_id": "INV-100018",
+          "score": 2,
+          "tags": []
+        },
+        {
+          "criterion": "VALUE_IN_SOURCE",
+          "evaluator": "rule",
+          "evidence": "'INV-100018' appears verbatim in the source text.",
+          "field": "invoice_id",
+          "layer": "grounding",
+          "record_id": "INV-100018",
+          "score": 2,
+          "tags": []
+        },
+        {
+          "criterion": "VALUE_IN_SOURCE",
+          "evaluator": "rule",
+          "evidence": "amount 873.51 appears in the source text.",
+          "field": "subtotal",
+          "layer": "grounding",
+          "record_id": "INV-100018",
+          "score": 2,
+          "tags": []
+        },
+        {
+          "criterion": "VALUE_IN_SOURCE",
+          "evaluator": "rule",
+          "evidence": "amount 174.70 appears in the source text.",
+          "field": "tax_amount",
+          "layer": "grounding",
+          "record_id": "INV-100018",
+          "score": 2,
+          "tags": []
+        },
+        {
+          "criterion": "VALUE_IN_SOURCE",
+          "evaluator": "rule",
+          "evidence": "amount 1048.21 appears in the source text.",
+          "field": "total",
+          "layer": "grounding",
+          "record_id": "INV-100018",
+          "score": 2,
+          "tags": []
+        },
+        {
+          "criterion": "VALUE_IN_SOURCE",
+          "evaluator": "rule",
+          "evidence": "'Cairo Print House' appears verbatim in the source text.",
+          "field": "vendor_name",
+          "layer": "grounding",
+          "record_id": "INV-100018",
+          "score": 2,
+          "tags": []
+        },
+        {
+          "criterion": "FIELD_VALUE_MATCH",
+          "evaluator": "rule",
+          "evidence": "'EUR' equals gold.",
+          "field": "currency",
+          "layer": "field_match",
+          "record_id": "INV-100018",
+          "score": 2,
+          "tags": []
+        },
+        {
+          "criterion": "FIELD_VALUE_MATCH",
+          "evaluator": "rule",
+          "evidence": "'27/09/2026' reads as gold '2026-09-27' but is not in YYYY-MM-DD form.",
+          "field": "due_date",
+          "layer": "field_match",
+          "record_id": "INV-100018",
+          "score": 1,
+          "tags": [
+            "FORMAT_ERROR"
+          ]
+        },
+        {
+          "criterion": "FIELD_VALUE_MATCH",
+          "evaluator": "rule",
+          "evidence": "'12/09/2026' is ambiguous (2026-09-12 or 2026-12-09); not credited even though one reading equals gold '2026-09-12'.",
+          "field": "invoice_date",
+          "layer": "field_match",
+          "record_id": "INV-100018",
+          "score": 0,
+          "tags": [
+            "AMBIGUITY_UNRESOLVED",
+            "FORMAT_ERROR"
+          ]
+        },
+        {
+          "criterion": "FIELD_VALUE_MATCH",
+          "evaluator": "rule",
+          "evidence": "'INV-100018' equals gold.",
+          "field": "invoice_id",
+          "layer": "field_match",
+          "record_id": "INV-100018",
+          "score": 2,
+          "tags": []
+        },
+        {
+          "criterion": "FIELD_VALUE_MATCH",
+          "evaluator": "rule",
+          "evidence": "873.51 equals gold.",
+          "field": "subtotal",
+          "layer": "field_match",
+          "record_id": "INV-100018",
+          "score": 2,
+          "tags": []
+        },
+        {
+          "criterion": "FIELD_VALUE_MATCH",
+          "evaluator": "rule",
+          "evidence": "174.70 equals gold.",
+          "field": "tax_amount",
+          "layer": "field_match",
+          "record_id": "INV-100018",
+          "score": 2,
+          "tags": []
+        },
+        {
+          "criterion": "FIELD_VALUE_MATCH",
+          "evaluator": "rule",
+          "evidence": "1048.21 equals gold.",
+          "field": "total",
+          "layer": "field_match",
+          "record_id": "INV-100018",
+          "score": 2,
+          "tags": []
+        },
+        {
+          "criterion": "FIELD_VALUE_MATCH",
+          "evaluator": "rule",
+          "evidence": "'Cairo Print House' equals gold.",
+          "field": "vendor_name",
+          "layer": "field_match",
+          "record_id": "INV-100018",
+          "score": 2,
+          "tags": []
+        },
+        {
+          "criterion": "R1_VALUE_PLAUSIBILITY",
+          "evaluator": "rule",
+          "evidence": "subtotal 873.51 is within the typical range. tax rate 20.00% matches the typical rate 20.00%. Not checked: payment terms not scored: needs two valid YYYY-MM-DD dates.",
+          "layer": "quality_rubric",
+          "record_id": "INV-100018",
+          "score": 2,
+          "tags": []
+        },
+        {
+          "criterion": "R2_STRUCTURAL_COMPLETENESS",
+          "evaluator": "rule",
+          "evidence": "all 8 required fields are present and non-empty.",
+          "layer": "quality_rubric",
+          "record_id": "INV-100018",
+          "score": 2,
+          "tags": []
+        },
+        {
+          "criterion": "R3_DOMAIN_CONSISTENCY",
+          "evaluator": "rule",
+          "evidence": "total 1048.21 = subtotal 873.51 + tax_amount 174.70. Not checked: date order not checked: needs two valid YYYY-MM-DD dates.",
+          "layer": "quality_rubric",
+          "record_id": "INV-100018",
+          "score": 2,
+          "tags": []
+        },
+        {
+          "criterion": "R4_AMBIGUITY_HANDLING",
+          "evaluator": "rule",
+          "evidence": "invoice_date '12/09/2026' could be 2026-09-12 or 2026-12-09; the output kept the ambiguous date instead of resolving it. due_date '27/09/2026' is unambiguous (reads as 2026-09-27) but was not normalised to YYYY-MM-DD.",
+          "field": "invoice_date",
+          "layer": "quality_rubric",
+          "record_id": "INV-100018",
+          "score": 0,
+          "tags": [
+            "AMBIGUITY_UNRESOLVED",
+            "NON_STANDARD_FORMAT"
+          ]
+        }
+      ],
+      "format_quirks": [],
+      "gold": {
+        "currency": "EUR",
+        "due_date": "2026-09-27",
+        "invoice_date": "2026-09-12",
+        "invoice_id": "INV-100018",
+        "subtotal": 873.51,
+        "tax_amount": 174.7,
+        "total": 1048.21,
+        "vendor_name": "Cairo Print House"
+      },
+      "layer_verdicts": [
+        {
+          "layer": "schema",
+          "verdict": "fail"
+        },
+        {
+          "layer": "grounding",
+          "verdict": "pass"
+        },
+        {
+          "layer": "field_match",
+          "verdict": "fail"
+        },
+        {
+          "layer": "quality_rubric",
+          "verdict": "fail"
+        }
+      ],
+      "record_id": "INV-100018",
+      "skipped": [],
+      "source_text": "From: Cairo Print House\nRef INV-100018 issued on 12 Sep 2026, payment due by 27 Sep 2026.\nAmounts in EUR -- net 873.51, VAT 174.70, grand total 1048.21."
+    },
+    {
+      "extracted": {
+        "currency": "EUR",
+        "due_date": "2026-09-23",
+        "invoice_date": "2026-08-09",
+        "invoice_id": "INV-100019",
+        "subtotal": 3546.66,
+        "tax_amount": 496.53,
+        "total": 4043.19,
+        "vendor_name": "Sahara Packaging"
+      },
+      "findings": [
+        {
+          "criterion": "RESPONSE_PARSEABLE",
+          "evaluator": "rule",
+          "evidence": "response is bare, parseable JSON.",
+          "layer": "schema",
+          "record_id": "INV-100019",
+          "score": 2,
+          "tags": []
+        },
+        {
+          "criterion": "SCHEMA_VALID",
+          "evaluator": "rule",
+          "evidence": "parsed output satisfies record.schema.json.",
+          "layer": "schema",
+          "record_id": "INV-100019",
+          "score": 2,
+          "tags": []
+        },
+        {
+          "criterion": "VALUE_IN_SOURCE",
+          "evaluator": "rule",
+          "evidence": "'EUR' appears verbatim in the source text.",
+          "field": "currency",
+          "layer": "grounding",
+          "record_id": "INV-100019",
+          "score": 2,
+          "tags": []
+        },
+        {
+          "criterion": "VALUE_IN_SOURCE",
+          "evaluator": "rule",
+          "evidence": "date '2026-09-23' (reads as 2026-09-23) appears in the source text verbatim.",
+          "field": "due_date",
+          "layer": "grounding",
+          "record_id": "INV-100019",
+          "score": 2,
+          "tags": []
+        },
+        {
+          "criterion": "VALUE_IN_SOURCE",
+          "evaluator": "rule",
+          "evidence": "date '2026-08-09' (reads as 2026-08-09) appears in the source text verbatim.",
+          "field": "invoice_date",
+          "layer": "grounding",
+          "record_id": "INV-100019",
+          "score": 2,
+          "tags": []
+        },
+        {
+          "criterion": "VALUE_IN_SOURCE",
+          "evaluator": "rule",
+          "evidence": "'INV-100019' appears verbatim in the source text.",
+          "field": "invoice_id",
+          "layer": "grounding",
+          "record_id": "INV-100019",
+          "score": 2,
+          "tags": []
+        },
+        {
+          "criterion": "VALUE_IN_SOURCE",
+          "evaluator": "rule",
+          "evidence": "amount 3546.66 appears in the source text.",
+          "field": "subtotal",
+          "layer": "grounding",
+          "record_id": "INV-100019",
+          "score": 2,
+          "tags": []
+        },
+        {
+          "criterion": "VALUE_IN_SOURCE",
+          "evaluator": "rule",
+          "evidence": "amount 496.53 appears in the source text.",
+          "field": "tax_amount",
+          "layer": "grounding",
+          "record_id": "INV-100019",
+          "score": 2,
+          "tags": []
+        },
+        {
+          "criterion": "VALUE_IN_SOURCE",
+          "evaluator": "rule",
+          "evidence": "amount 4043.19 appears in the source text.",
+          "field": "total",
+          "layer": "grounding",
+          "record_id": "INV-100019",
+          "score": 2,
+          "tags": []
+        },
+        {
+          "criterion": "VALUE_IN_SOURCE",
+          "evaluator": "rule",
+          "evidence": "'Sahara Packaging' appears verbatim in the source text.",
+          "field": "vendor_name",
+          "layer": "grounding",
+          "record_id": "INV-100019",
+          "score": 2,
+          "tags": []
+        },
+        {
+          "criterion": "FIELD_VALUE_MATCH",
+          "evaluator": "rule",
+          "evidence": "'EUR' equals gold.",
+          "field": "currency",
+          "layer": "field_match",
+          "record_id": "INV-100019",
+          "score": 2,
+          "tags": []
+        },
+        {
+          "criterion": "FIELD_VALUE_MATCH",
+          "evaluator": "rule",
+          "evidence": "'2026-09-23' equals gold.",
+          "field": "due_date",
+          "layer": "field_match",
+          "record_id": "INV-100019",
+          "score": 2,
+          "tags": []
+        },
+        {
+          "criterion": "FIELD_VALUE_MATCH",
+          "evaluator": "rule",
+          "evidence": "'2026-08-09' equals gold.",
+          "field": "invoice_date",
+          "layer": "field_match",
+          "record_id": "INV-100019",
+          "score": 2,
+          "tags": []
+        },
+        {
+          "criterion": "FIELD_VALUE_MATCH",
+          "evaluator": "rule",
+          "evidence": "'INV-100019' equals gold.",
+          "field": "invoice_id",
+          "layer": "field_match",
+          "record_id": "INV-100019",
+          "score": 2,
+          "tags": []
+        },
+        {
+          "criterion": "FIELD_VALUE_MATCH",
+          "evaluator": "rule",
+          "evidence": "3546.66 equals gold.",
+          "field": "subtotal",
+          "layer": "field_match",
+          "record_id": "INV-100019",
+          "score": 2,
+          "tags": []
+        },
+        {
+          "criterion": "FIELD_VALUE_MATCH",
+          "evaluator": "rule",
+          "evidence": "496.53 equals gold.",
+          "field": "tax_amount",
+          "layer": "field_match",
+          "record_id": "INV-100019",
+          "score": 2,
+          "tags": []
+        },
+        {
+          "criterion": "FIELD_VALUE_MATCH",
+          "evaluator": "rule",
+          "evidence": "4043.19 equals gold.",
+          "field": "total",
+          "layer": "field_match",
+          "record_id": "INV-100019",
+          "score": 2,
+          "tags": []
+        },
+        {
+          "criterion": "FIELD_VALUE_MATCH",
+          "evaluator": "rule",
+          "evidence": "'Sahara Packaging' equals gold.",
+          "field": "vendor_name",
+          "layer": "field_match",
+          "record_id": "INV-100019",
+          "score": 2,
+          "tags": []
+        },
+        {
+          "criterion": "R1_VALUE_PLAUSIBILITY",
+          "evaluator": "rule",
+          "evidence": "payment terms 45 days are within the typical 15-60. invoice_date year 2026 is within 2000-2100. due_date year 2026 is within 2000-2100. subtotal 3546.66 is within the typical range. tax rate 14.00% matches the typical rate 14.00%.",
+          "layer": "quality_rubric",
+          "record_id": "INV-100019",
+          "score": 2,
+          "tags": []
+        },
+        {
+          "criterion": "R2_STRUCTURAL_COMPLETENESS",
+          "evaluator": "rule",
+          "evidence": "all 8 required fields are present and non-empty.",
+          "layer": "quality_rubric",
+          "record_id": "INV-100019",
+          "score": 2,
+          "tags": []
+        },
+        {
+          "criterion": "R3_DOMAIN_CONSISTENCY",
+          "evaluator": "rule",
+          "evidence": "total 4043.19 = subtotal 3546.66 + tax_amount 496.53. due_date 2026-09-23 is not before invoice_date 2026-08-09.",
+          "layer": "quality_rubric",
+          "record_id": "INV-100019",
+          "score": 2,
+          "tags": []
+        },
+        {
+          "criterion": "R4_AMBIGUITY_HANDLING",
+          "evaluator": "rule",
+          "evidence": "no ambiguous dates found in the source or the output, so nothing needed resolving.",
+          "layer": "quality_rubric",
+          "record_id": "INV-100019",
+          "score": 2,
+          "tags": []
+        }
+      ],
+      "format_quirks": [],
+      "gold": {
+        "currency": "EUR",
+        "due_date": "2026-09-23",
+        "invoice_date": "2026-08-09",
+        "invoice_id": "INV-100019",
+        "subtotal": 3546.66,
+        "tax_amount": 496.53,
+        "total": 4043.19,
+        "vendor_name": "Sahara Packaging"
+      },
+      "layer_verdicts": [
+        {
+          "layer": "schema",
+          "verdict": "pass"
+        },
+        {
+          "layer": "grounding",
+          "verdict": "pass"
+        },
+        {
+          "layer": "field_match",
+          "verdict": "pass"
+        },
+        {
+          "layer": "quality_rubric",
+          "verdict": "pass"
+        }
+      ],
+      "record_id": "INV-100019",
+      "skipped": [],
+      "source_text": "INVOICE\nInvoice No: INV-100019\nVendor: Sahara Packaging\nDate: 2026-08-09\nDue Date: 2026-09-23\nCurrency: EUR\nSubtotal: 3546.66\nTax: 496.53\nTotal Due: 4043.19"
+    },
+    {
+      "extracted": {
+        "currency": "USD",
+        "due_date": "2026-04-03",
+        "invoice_date": "2026-03-19",
+        "invoice_id": "INV-100020",
+        "subtotal": 922.28,
+        "total": 968.39,
+        "vendor_name": "Pharos Tech Services"
+      },
+      "findings": [
+        {
+          "criterion": "RESPONSE_PARSEABLE",
+          "evaluator": "rule",
+          "evidence": "response is bare, parseable JSON.",
+          "layer": "schema",
+          "record_id": "INV-100020",
+          "score": 2,
+          "tags": []
+        },
+        {
+          "criterion": "SCHEMA_VALID",
+          "evaluator": "rule",
+          "evidence": "MISSING_FIELD: required field is missing.",
+          "field": "tax_amount",
+          "layer": "schema",
+          "record_id": "INV-100020",
+          "score": 0,
+          "tags": [
+            "MISSING_FIELD"
+          ]
+        },
+        {
+          "criterion": "VALUE_IN_SOURCE",
+          "evaluator": "rule",
+          "evidence": "'USD' appears verbatim in the source text.",
+          "field": "currency",
+          "layer": "grounding",
+          "record_id": "INV-100020",
+          "score": 2,
+          "tags": []
+        },
+        {
+          "criterion": "VALUE_IN_SOURCE",
+          "evaluator": "rule",
+          "evidence": "date '2026-04-03' (reads as 2026-04-03) appears in the source text after date-format normalisation.",
+          "field": "due_date",
+          "layer": "grounding",
+          "record_id": "INV-100020",
+          "score": 2,
+          "tags": []
+        },
+        {
+          "criterion": "VALUE_IN_SOURCE",
+          "evaluator": "rule",
+          "evidence": "date '2026-03-19' (reads as 2026-03-19) appears in the source text after date-format normalisation.",
+          "field": "invoice_date",
+          "layer": "grounding",
+          "record_id": "INV-100020",
+          "score": 2,
+          "tags": []
+        },
+        {
+          "criterion": "VALUE_IN_SOURCE",
+          "evaluator": "rule",
+          "evidence": "'INV-100020' appears verbatim in the source text.",
+          "field": "invoice_id",
+          "layer": "grounding",
+          "record_id": "INV-100020",
+          "score": 2,
+          "tags": []
+        },
+        {
+          "criterion": "VALUE_IN_SOURCE",
+          "evaluator": "rule",
+          "evidence": "amount 922.28 appears in the source text.",
+          "field": "subtotal",
+          "layer": "grounding",
+          "record_id": "INV-100020",
+          "score": 2,
+          "tags": []
+        },
+        {
+          "criterion": "VALUE_IN_SOURCE",
+          "evaluator": "rule",
+          "evidence": "amount 968.39 appears in the source text.",
+          "field": "total",
+          "layer": "grounding",
+          "record_id": "INV-100020",
+          "score": 2,
+          "tags": []
+        },
+        {
+          "criterion": "VALUE_IN_SOURCE",
+          "evaluator": "rule",
+          "evidence": "'Pharos Tech Services' appears verbatim in the source text.",
+          "field": "vendor_name",
+          "layer": "grounding",
+          "record_id": "INV-100020",
+          "score": 2,
+          "tags": []
+        },
+        {
+          "criterion": "FIELD_VALUE_MATCH",
+          "evaluator": "rule",
+          "evidence": "'USD' equals gold.",
+          "field": "currency",
+          "layer": "field_match",
+          "record_id": "INV-100020",
+          "score": 2,
+          "tags": []
+        },
+        {
+          "criterion": "FIELD_VALUE_MATCH",
+          "evaluator": "rule",
+          "evidence": "'2026-04-03' equals gold.",
+          "field": "due_date",
+          "layer": "field_match",
+          "record_id": "INV-100020",
+          "score": 2,
+          "tags": []
+        },
+        {
+          "criterion": "FIELD_VALUE_MATCH",
+          "evaluator": "rule",
+          "evidence": "'2026-03-19' equals gold.",
+          "field": "invoice_date",
+          "layer": "field_match",
+          "record_id": "INV-100020",
+          "score": 2,
+          "tags": []
+        },
+        {
+          "criterion": "FIELD_VALUE_MATCH",
+          "evaluator": "rule",
+          "evidence": "'INV-100020' equals gold.",
+          "field": "invoice_id",
+          "layer": "field_match",
+          "record_id": "INV-100020",
+          "score": 2,
+          "tags": []
+        },
+        {
+          "criterion": "FIELD_VALUE_MATCH",
+          "evaluator": "rule",
+          "evidence": "922.28 equals gold.",
+          "field": "subtotal",
+          "layer": "field_match",
+          "record_id": "INV-100020",
+          "score": 2,
+          "tags": []
+        },
+        {
+          "criterion": "FIELD_VALUE_MATCH",
+          "evaluator": "rule",
+          "evidence": "field is missing; gold is 46.11.",
+          "field": "tax_amount",
+          "layer": "field_match",
+          "record_id": "INV-100020",
+          "score": 0,
+          "tags": [
+            "MISSING_FIELD"
+          ]
+        },
+        {
+          "criterion": "FIELD_VALUE_MATCH",
+          "evaluator": "rule",
+          "evidence": "968.39 equals gold.",
+          "field": "total",
+          "layer": "field_match",
+          "record_id": "INV-100020",
+          "score": 2,
+          "tags": []
+        },
+        {
+          "criterion": "FIELD_VALUE_MATCH",
+          "evaluator": "rule",
+          "evidence": "'Pharos Tech Services' equals gold.",
+          "field": "vendor_name",
+          "layer": "field_match",
+          "record_id": "INV-100020",
+          "score": 2,
+          "tags": []
+        },
+        {
+          "criterion": "R1_VALUE_PLAUSIBILITY",
+          "evaluator": "rule",
+          "evidence": "payment terms 15 days are within the typical 15-60. invoice_date year 2026 is within 2000-2100. due_date year 2026 is within 2000-2100. subtotal 922.28 is within the typical range. Not checked: tax rate not scored: subtotal and tax_amount must both be numbers.",
+          "layer": "quality_rubric",
+          "record_id": "INV-100020",
+          "score": 2,
+          "tags": []
+        },
+        {
+          "criterion": "R2_STRUCTURAL_COMPLETENESS",
+          "evaluator": "rule",
+          "evidence": "required field tax_amount is missing.",
+          "field": "tax_amount",
+          "layer": "quality_rubric",
+          "record_id": "INV-100020",
+          "score": 0,
+          "tags": [
+            "INCOMPLETE_STRUCTURE"
+          ]
+        },
+        {
+          "criterion": "R3_DOMAIN_CONSISTENCY",
+          "evaluator": "rule",
+          "evidence": "due_date 2026-04-03 is not before invoice_date 2026-03-19. Not checked: total not checked: subtotal, tax_amount and total must all be numbers.",
+          "layer": "quality_rubric",
+          "record_id": "INV-100020",
+          "score": 2,
+          "tags": []
+        },
+        {
+          "criterion": "R4_AMBIGUITY_HANDLING",
+          "evaluator": "rule",
+          "evidence": "no ambiguous dates found in the source or the output, so nothing needed resolving.",
+          "layer": "quality_rubric",
+          "record_id": "INV-100020",
+          "score": 2,
+          "tags": []
+        }
+      ],
+      "format_quirks": [],
+      "gold": {
+        "currency": "USD",
+        "due_date": "2026-04-03",
+        "invoice_date": "2026-03-19",
+        "invoice_id": "INV-100020",
+        "subtotal": 922.28,
+        "tax_amount": 46.11,
+        "total": 968.39,
+        "vendor_name": "Pharos Tech Services"
+      },
+      "layer_verdicts": [
+        {
+          "layer": "schema",
+          "verdict": "fail"
+        },
+        {
+          "layer": "grounding",
+          "verdict": "pass"
+        },
+        {
+          "layer": "field_match",
+          "verdict": "fail"
+        },
+        {
+          "layer": "quality_rubric",
+          "verdict": "fail"
+        }
+      ],
+      "record_id": "INV-100020",
+      "skipped": [
+        {
+          "layer": "grounding",
+          "reason": "field absent from output (reported by schema layer)",
+          "scope": "tax_amount"
+        }
+      ],
+      "source_text": "From: Pharos Tech Services\nRef INV-100020 issued on 19 Mar 2026, payment due by 3 Apr 2026.\nAmounts in USD -- net 922.28, VAT 46.11, grand total 968.39."
+    }
+  ],
+  "records_total": 20,
+  "rubric_config": {
+    "file": "config/rubric_config.json",
+    "version": 1
+  },
+  "rubric_distribution": [
+    {
+      "criterion": "R1_VALUE_PLAUSIBILITY",
+      "not_evaluated": 1,
+      "score_0": 1,
+      "score_1": 0,
+      "score_2": 18
+    },
+    {
+      "criterion": "R2_STRUCTURAL_COMPLETENESS",
+      "not_evaluated": 1,
+      "score_0": 1,
+      "score_1": 0,
+      "score_2": 18
+    },
+    {
+      "criterion": "R3_DOMAIN_CONSISTENCY",
+      "not_evaluated": 1,
+      "score_0": 1,
+      "score_1": 0,
+      "score_2": 18
+    },
+    {
+      "criterion": "R4_AMBIGUITY_HANDLING",
+      "not_evaluated": 1,
+      "score_0": 1,
+      "score_1": 0,
+      "score_2": 18
+    }
+  ],
+  "run": {
+    "model": "replay of simulated/simulated-extractor-v1",
+    "prompt_version": "v1",
+    "provider": "replay",
+    "simulated": true
+  },
+  "schema_version": 1,
+  "tag_counts": [
+    {
+      "failure_class": "FORMAT_ERROR",
+      "findings": 3,
+      "records": 3,
+      "tag": "NON_STANDARD_FORMAT"
+    },
+    {
+      "failure_class": "HALLUCINATED_VALUE",
+      "findings": 3,
+      "records": 3,
+      "tag": "UNSUPPORTED_INFERENCE"
+    },
+    {
+      "failure_class": "FORMAT_ERROR",
+      "findings": 13,
+      "records": 2,
+      "tag": "FORMAT_ERROR"
+    },
+    {
+      "failure_class": "HALLUCINATED_VALUE",
+      "findings": 2,
+      "records": 2,
+      "tag": "HALLUCINATED_VALUE"
+    },
+    {
+      "failure_class": "AMBIGUITY_MISHANDLED",
+      "findings": 2,
+      "records": 1,
+      "tag": "AMBIGUITY_UNRESOLVED"
+    },
+    {
+      "failure_class": "MISSING_FIELD",
+      "findings": 2,
+      "records": 1,
+      "tag": "MISSING_FIELD"
+    },
+    {
+      "failure_class": "WRONG_TYPE",
+      "findings": 2,
+      "records": 1,
+      "tag": "WRONG_TYPE"
+    },
+    {
+      "failure_class": "PARTIAL_EXTRACTION",
+      "findings": 1,
+      "records": 1,
+      "tag": "INCOMPLETE_STRUCTURE"
+    },
+    {
+      "failure_class": "INCONSISTENT_RECORD",
+      "findings": 1,
+      "records": 1,
+      "tag": "INCONSISTENT_RECORD"
+    },
+    {
+      "failure_class": "INCONSISTENT_RECORD",
+      "findings": 1,
+      "records": 1,
+      "tag": "INCONSISTENT_TOTALS"
+    },
+    {
+      "failure_class": "IMPLAUSIBLE_VALUE",
+      "findings": 1,
+      "records": 1,
+      "tag": "UNREALISTIC_DATE_RANGE"
+    }
+  ],
+  "worst_examples": [
+    {
+      "failing_layers": [
+        "schema",
+        "field_match"
+      ],
+      "findings_score_0": 9,
+      "findings_score_1": 0,
+      "record_id": "INV-100008"
+    },
+    {
+      "failing_layers": [
+        "schema",
+        "field_match",
+        "quality_rubric"
+      ],
+      "findings_score_0": 4,
+      "findings_score_1": 1,
+      "record_id": "INV-100018"
+    },
+    {
+      "failing_layers": [
+        "grounding",
+        "field_match",
+        "quality_rubric"
+      ],
+      "findings_score_0": 3,
+      "findings_score_1": 0,
+      "record_id": "INV-100004"
+    },
+    {
+      "failing_layers": [
+        "grounding",
+        "field_match",
+        "quality_rubric"
+      ],
+      "findings_score_0": 3,
+      "findings_score_1": 0,
+      "record_id": "INV-100016"
+    },
+    {
+      "failing_layers": [
+        "schema",
+        "field_match",
+        "quality_rubric"
+      ],
+      "findings_score_0": 3,
+      "findings_score_1": 0,
+      "record_id": "INV-100020"
+    }
+  ]
+}

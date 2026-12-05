@@ -1,0 +1,18 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Finding",
+  "description": "One evaluator verdict about one record. Every layer (schema, grounding, field match, quality rubric) emits this same shape, so the report and viewer treat them uniformly.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["record_id", "layer", "criterion", "score", "evaluator", "evidence", "tags"],
+  "properties": {
+    "record_id": { "type": "string", "minLength": 1 },
+    "layer":     { "type": "string", "enum": ["schema", "grounding", "field_match", "quality_rubric"] },
+    "criterion": { "type": "string", "pattern": "^[A-Z0-9_]+$" },
+    "score":     { "type": "integer", "minimum": 0, "maximum": 2 },
+    "evaluator": { "type": "string", "enum": ["rule", "human", "llm"] },
+    "evidence":  { "type": "string", "minLength": 1 },
+    "field":     { "type": "string", "minLength": 1 },
+    "tags":      { "type": "array", "items": { "type": "string", "pattern": "^[A-Z_]+$" } }
+  }
+}

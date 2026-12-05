@@ -1,0 +1,21 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "InvoiceRecord",
+  "description": "One invoice-style record. Flat on purpose in Milestone 1; line items arrive later.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "invoice_id", "vendor_name", "invoice_date", "due_date",
+    "currency", "subtotal", "tax_amount", "total"
+  ],
+  "properties": {
+    "invoice_id":   { "type": "string", "pattern": "^INV-[0-9]{6}$" },
+    "vendor_name":  { "type": "string", "minLength": 2, "maxLength": 120 },
+    "invoice_date": { "type": "string", "format": "date" },
+    "due_date":     { "type": "string", "format": "date" },
+    "currency":     { "type": "string", "enum": ["USD", "EUR", "GBP", "EGP"] },
+    "subtotal":     { "type": "number", "minimum": 0, "maximum": 10000000 },
+    "tax_amount":   { "type": "number", "minimum": 0, "maximum": 10000000 },
+    "total":        { "type": "number", "minimum": 0, "maximum": 10000000 }
+  }
+}

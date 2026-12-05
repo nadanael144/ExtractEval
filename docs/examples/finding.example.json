@@ -1,0 +1,32 @@
+[
+  {
+    "record_id": "INV-100017",
+    "layer": "grounding",
+    "criterion": "VALUE_IN_SOURCE",
+    "score": 0,
+    "evaluator": "rule",
+    "field": "vendor_name",
+    "evidence": "'Nile Supplies Company Ltd' does not appear in the source text (closest span: 'Nile Supplies Co').",
+    "tags": ["UNSUPPORTED_INFERENCE"]
+  },
+  {
+    "record_id": "INV-100017",
+    "layer": "quality_rubric",
+    "criterion": "R3_DOMAIN_CONSISTENCY",
+    "score": 0,
+    "evaluator": "rule",
+    "field": "total",
+    "evidence": "total 1450.00 differs from subtotal 1200.00 + tax_amount 168.00 = 1368.00.",
+    "tags": ["INCONSISTENT_TOTALS"]
+  },
+  {
+    "record_id": "INV-100021",
+    "layer": "quality_rubric",
+    "criterion": "R1_VALUE_PLAUSIBILITY",
+    "score": 0,
+    "evaluator": "rule",
+    "field": "due_date",
+    "evidence": "due_date is 400 days after invoice_date; typical terms are 15-60 days and more than 180 is treated as absurd.",
+    "tags": ["UNREALISTIC_DATE_RANGE"]
+  }
+]

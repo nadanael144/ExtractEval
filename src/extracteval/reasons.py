@@ -1,0 +1,35 @@
+"""Reason codes and the Issue type shared by loaders, validators and reports."""
+from __future__ import annotations
+
+from dataclasses import asdict, dataclass
+
+MISSING_FIELD = "MISSING_FIELD"
+WRONG_TYPE = "WRONG_TYPE"
+INVALID_FORMAT = "INVALID_FORMAT"
+OUT_OF_RANGE = "OUT_OF_RANGE"
+ENUM_VIOLATION = "ENUM_VIOLATION"
+UNKNOWN_FIELD = "UNKNOWN_FIELD"
+DUPLICATE_ID = "DUPLICATE_ID"
+BUSINESS_RULE_TOTAL_MISMATCH = "BUSINESS_RULE_TOTAL_MISMATCH"
+BUSINESS_RULE_DATE_ORDER = "BUSINESS_RULE_DATE_ORDER"
+ENCODING_ERROR = "ENCODING_ERROR"
+MALFORMED_ROW = "MALFORMED_ROW"
+PARSE_ERROR = "PARSE_ERROR"
+
+INGEST_REASON_CODES = frozenset(
+    {
+        MISSING_FIELD, WRONG_TYPE, INVALID_FORMAT, OUT_OF_RANGE, ENUM_VIOLATION,
+        UNKNOWN_FIELD, DUPLICATE_ID, BUSINESS_RULE_TOTAL_MISMATCH,
+        BUSINESS_RULE_DATE_ORDER, ENCODING_ERROR, MALFORMED_ROW, PARSE_ERROR,
+    }
+)
+
+
+@dataclass(frozen=True)
+class Issue:
+    code: str
+    field: str
+    message: str
+
+    def to_dict(self) -> dict:
+        return asdict(self)

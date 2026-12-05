@@ -1,0 +1,43 @@
+{
+  "ingest_reason_codes": [
+    "BUSINESS_RULE_DATE_ORDER",
+    "BUSINESS_RULE_TOTAL_MISMATCH",
+    "DUPLICATE_ID",
+    "ENCODING_ERROR",
+    "ENUM_VIOLATION",
+    "INVALID_FORMAT",
+    "MALFORMED_ROW",
+    "MISSING_FIELD",
+    "OUT_OF_RANGE",
+    "PARSE_ERROR",
+    "UNKNOWN_FIELD",
+    "WRONG_TYPE"
+  ],
+  "failure_classes": [
+    "AMBIGUITY_MISHANDLED",
+    "FORMAT_ERROR",
+    "HALLUCINATED_VALUE",
+    "IMPLAUSIBLE_VALUE",
+    "INCONSISTENT_RECORD",
+    "MISSING_FIELD",
+    "PARTIAL_EXTRACTION",
+    "WRONG_TYPE"
+  ],
+  "rubric_criteria": {
+    "R1_VALUE_PLAUSIBILITY": "Are the extracted values realistic for the domain?",
+    "R2_STRUCTURAL_COMPLETENESS": "Is every expected part of the structure present and populated?",
+    "R3_DOMAIN_CONSISTENCY": "Do the fields agree with each other and with domain rules?",
+    "R4_AMBIGUITY_HANDLING": "Did the output handle ambiguous or edge-case input sensibly instead of guessing?"
+  },
+  "review_tags": {
+    "IMPLAUSIBLE_VALUE": "IMPLAUSIBLE_VALUE",
+    "UNREALISTIC_DATE_RANGE": "IMPLAUSIBLE_VALUE",
+    "INCOMPLETE_STRUCTURE": "PARTIAL_EXTRACTION",
+    "INCONSISTENT_TOTALS": "INCONSISTENT_RECORD",
+    "DOMAIN_RULE_VIOLATION": "INCONSISTENT_RECORD",
+    "AMBIGUITY_UNRESOLVED": "AMBIGUITY_MISHANDLED",
+    "EDGE_CASE_MISMATCH": "AMBIGUITY_MISHANDLED",
+    "UNSUPPORTED_INFERENCE": "HALLUCINATED_VALUE",
+    "NON_STANDARD_FORMAT": "FORMAT_ERROR"
+  }
+}
